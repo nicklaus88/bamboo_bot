@@ -134,6 +134,11 @@ class LayoutConfig:
 
 
 @dataclass(frozen=True)
+class CollisionConfig:
+    max_height_m: float  # one capsule per culm from the base up to this height (or the stump top)
+
+
+@dataclass(frozen=True)
 class Config:
     raw: dict  # exactly what was loaded, for embedding in the asset
     culm: CulmConfig
@@ -141,6 +146,7 @@ class Config:
     clump: ClumpConfig
     branches: BranchConfig | None = None  # optional section; None = no branches
     layout: LayoutConfig | None = None  # optional section; needed only for a full grove
+    collision: CollisionConfig | None = None  # optional section; needed to write the grove asset
 
 
 def load_config(path: str | Path) -> Config:
@@ -158,6 +164,7 @@ def parse_config(raw: dict) -> Config:
         clump=_parse_clump(_req(raw, "clump", "")),
         branches=_parse_branches(raw["branches"]) if "branches" in raw else None,
         layout=_parse_layout(raw["layout"]) if "layout" in raw else None,
+        collision=_parse_collision(raw["collision"]) if "collision" in raw else None,
     )
 
 
@@ -337,4 +344,11 @@ def _parse_layout(lay: dict) -> LayoutConfig:
         raise ValueError("layout.missing_rate must be in [0, 1]")
     if min(cfg.jitter_sd_m + cfg.jitter_max_m) < 0 or cfg.waviness_wavelength_m <= 0:
         raise ValueError("layout.jitter must be >= 0 and waviness.wavelength_m > 0")
+    return cfg
+
+
+def _parse_collision(c: dict) -> CollisionConfig:
+    cfg = CollisionConfig(max_height_m=float(_req(c, "max_height_m", "collision.")))
+    if cfg.max_height_m <= 0:
+        raise ValueError("collision.max_height_m must be > 0")
     return cfg

@@ -212,3 +212,11 @@ layout:
   # Georeference of the grove origin (= ideal grid point of row 0, column 0).
   # ASSUMPTION: approximate Frostproof, FL placeholder from the brief.
   georef: {lat_deg: 27.7, lon_deg: -81.5, alt_m: 40.0}
+
+# Physics proxy (decided 2026-11-23): one straight, static PhysX capsule per culm from the base up to
+# max_height_m (stumps: to their top), radius = base radius incl. node bulge. Axis = the culm's base
+# direction: fits the bowed culm within ~2 cm up to 1 m (robot height), drifts up to ~19 cm near 3 m.
+# purpose=guide, so cameras and RTX lidar never see it. Branches never collide.
+# ASSUMPTION: a ground robot only touches the lower 3 m.
+collision:
+  max_height_m: 3.0
