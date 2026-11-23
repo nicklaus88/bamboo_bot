@@ -92,11 +92,55 @@ class ClumpConfig:
 
 
 @dataclass(frozen=True)
+class BranchConfig:
+    enabled: bool
+    min_height_m: Dist  # per culm: lowest node height that may carry branches
+    max_height_m: float  # no branches generated above this node height
+    node_probability: float
+    count_min: int
+    count_max: int
+    side_jitter_deg: Dist  # successive nodes alternate sides (180 deg) + this jitter
+    spread_deg: Dist  # per-branch azimuth offset around the node's side
+    angle_from_culm_deg: Dist
+    length_m: Dist
+    base_diameter_m: Dist
+    tip_diameter_fraction: float
+    droop_fraction: Dist
+    min_tip_height_m: float
+    shrink_factor: float
+    shrink_attempts: int
+    mesh_sides: int
+    mesh_rings: int
+
+
+@dataclass(frozen=True)
+class LayoutConfig:
+    source: str  # "grid" | "csv"
+    rows: int
+    cols: int
+    in_row_spacing_m: Dist  # gap between consecutive clumps of a row, drawn per gap
+    between_row_spacing_m: float
+    row_heading_deg: float  # true bearing of grove +Y (row direction); metadata only
+    missing_rate: float
+    jitter_sd_m: tuple[float, float]  # (across = x, along = y)
+    jitter_max_m: tuple[float, float]
+    waviness_amplitude_m: Dist
+    waviness_wavelength_m: float
+    waviness_phase_deg: Dist
+    lat_deg: float
+    lon_deg: float
+    alt_m: float
+    csv_path: str | None
+
+
+@dataclass(frozen=True)
 class Config:
     raw: dict  # exactly what was loaded, for embedding in the asset
     culm: CulmConfig
     mesh: MeshConfig
     clump: ClumpConfig
+    branches: BranchConfig | None = None  # optional section; None = no branches
+    layout: LayoutConfig | None = None  # optional section; needed only for a full grove
 
 
 def load_config(path: str | Path) -> Config:
@@ -112,6 +156,8 @@ def parse_config(raw: dict) -> Config:
         culm=_parse_culm(_req(raw, "culm", "")),
         mesh=_parse_mesh(_req(raw, "mesh", "")),
         clump=_parse_clump(_req(raw, "clump", "")),
+        branches=_parse_branches(raw["branches"]) if "branches" in raw else None,
+        layout=_parse_layout(raw["layout"]) if "layout" in raw else None,
     )
 
 
@@ -211,4 +257,84 @@ def _parse_clump(c: dict) -> ClumpConfig:
         raise ValueError("clump.stumps.fraction must be in [0, 1]")
     if not 0.0 < cfg.lean_straighten_factor < 1.0 or cfg.radius_growth <= 1.0:
         raise ValueError("clump.lean.straighten_factor must be in (0,1) and radius_growth > 1")
+    return cfg
+
+
+def _parse_branches(b: dict) -> BranchConfig:
+    w = "branches."
+    cnt = _req(b, "count_per_node", w)
+    clr = _req(b, "clearance", w)
+    m = _req(b, "mesh", w)
+
+    def d(key):
+        return parse_dist(_req(b, key, w), w + key)
+
+    cfg = BranchConfig(
+        enabled=bool(_req(b, "enabled", w)),
+        min_height_m=d("min_height_m"),
+        max_height_m=float(_req(b, "max_height_m", w)),
+        node_probability=float(_req(b, "node_probability", w)),
+        count_min=int(_req(cnt, "min", w + "count_per_node.")),
+        count_max=int(_req(cnt, "max", w + "count_per_node.")),
+        side_jitter_deg=d("side_jitter_deg"),
+        spread_deg=d("spread_deg"),
+        angle_from_culm_deg=d("angle_from_culm_deg"),
+        length_m=d("length_m"),
+        base_diameter_m=d("base_diameter_m"),
+        tip_diameter_fraction=float(_req(b, "tip_diameter_fraction", w)),
+        droop_fraction=d("droop_fraction"),
+        min_tip_height_m=float(_req(clr, "min_tip_height_m", w + "clearance.")),
+        shrink_factor=float(_req(clr, "shrink_factor", w + "clearance.")),
+        shrink_attempts=int(_req(clr, "shrink_attempts", w + "clearance.")),
+        mesh_sides=int(_req(m, "sides", w + "mesh.")),
+        mesh_rings=int(_req(m, "rings", w + "mesh.")),
+    )
+    if not 0.0 <= cfg.node_probability <= 1.0:
+        raise ValueError("branches.node_probability must be in [0, 1]")
+    if not 0 <= cfg.count_min <= cfg.count_max:
+        raise ValueError("branches.count_per_node needs 0 <= min <= max")
+    if not 0.0 < cfg.shrink_factor < 1.0:
+        raise ValueError("branches.clearance.shrink_factor must be in (0, 1)")
+    if cfg.mesh_sides < 3 or cfg.mesh_rings < 2:
+        raise ValueError("branches.mesh needs sides >= 3 and rings >= 2")
+    lo, hi = cfg.angle_from_culm_deg.bounds()
+    if lo <= 0.0 or hi >= 90.0:
+        raise ValueError("branches.angle_from_culm_deg must stay inside (0, 90)")
+    return cfg
+
+
+def _parse_layout(lay: dict) -> LayoutConfig:
+    w = "layout."
+    g = _req(lay, "grid", w)
+    j = _req(lay, "jitter", w)
+    wv = _req(lay, "waviness", w)
+    geo = _req(lay, "georef", w)
+    cfg = LayoutConfig(
+        source=str(_req(lay, "source", w)),
+        rows=int(_req(g, "rows", w + "grid.")),
+        cols=int(_req(g, "cols", w + "grid.")),
+        in_row_spacing_m=parse_dist(_req(g, "in_row_spacing_m", w + "grid."), w + "grid.in_row_spacing_m"),
+        between_row_spacing_m=float(_req(g, "between_row_spacing_m", w + "grid.")),
+        row_heading_deg=float(_req(lay, "row_heading_deg", w)),
+        missing_rate=float(_req(lay, "missing_rate", w)),
+        jitter_sd_m=(float(_req(j, "across_sd_m", w + "jitter.")), float(_req(j, "along_sd_m", w + "jitter."))),
+        jitter_max_m=(float(_req(j, "across_max_m", w + "jitter.")), float(_req(j, "along_max_m", w + "jitter."))),
+        waviness_amplitude_m=parse_dist(_req(wv, "amplitude_m", w + "waviness."), w + "waviness.amplitude_m"),
+        waviness_wavelength_m=float(_req(wv, "wavelength_m", w + "waviness.")),
+        waviness_phase_deg=parse_dist(_req(wv, "phase_deg", w + "waviness."), w + "waviness.phase_deg"),
+        lat_deg=float(_req(geo, "lat_deg", w + "georef.")),
+        lon_deg=float(_req(geo, "lon_deg", w + "georef.")),
+        alt_m=float(_req(geo, "alt_m", w + "georef.")),
+        csv_path=lay.get("csv_path"),
+    )
+    if cfg.source not in ("grid", "csv"):
+        raise ValueError("layout.source must be grid or csv")
+    if cfg.source == "csv" and not cfg.csv_path:
+        raise ValueError("layout.csv_path is required when layout.source is csv")
+    if cfg.rows < 1 or cfg.cols < 1 or cfg.in_row_spacing_m.bounds()[0] <= 0 or cfg.between_row_spacing_m <= 0:
+        raise ValueError("layout.grid needs rows, cols >= 1 and positive spacings")
+    if not 0.0 <= cfg.missing_rate <= 1.0:
+        raise ValueError("layout.missing_rate must be in [0, 1]")
+    if min(cfg.jitter_sd_m + cfg.jitter_max_m) < 0 or cfg.waviness_wavelength_m <= 0:
+        raise ValueError("layout.jitter must be >= 0 and waviness.wavelength_m > 0")
     return cfg

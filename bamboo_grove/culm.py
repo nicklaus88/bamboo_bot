@@ -35,6 +35,7 @@ class CulmSpec:
     cut_s: float | None
     stump_top_s: float | None = None  # set => harvested stump, geometry ends here (flat closed top)
     extra: dict = field(default_factory=dict)
+    branches: list = field(default_factory=list)  # branches.Branch, filled by clump building
 
     @property
     def is_stump(self) -> bool:
@@ -145,6 +146,7 @@ class CulmSpec:
             "wall_thickness_base": self.wall_thickness_base,
             "wall_thickness_top": self.wall_thickness_top,
             **cut_gt,
+            "branches": [b.ground_truth() for b in self.branches],
             **self.extra,
         }
 

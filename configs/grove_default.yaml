@@ -139,3 +139,76 @@ clump:
     # ASSUMPTION: no data.
     height_m: {dist: uniform, min: 0.15, max: 0.5}
     cut_above_node_m: 0.03
+
+# Low branches: v1 foliage scope (decided 2026-11-23). Sparse thin branch stubs at nodes inside the
+# robot's sensor band, to reproduce the twig returns / costmap noise a real lidar sees. Render and
+# lidar geometry only: never colliders. No leaves or canopy in v1.
+# ASSUMPTION: every value in this section is a placeholder until field data (Frostproof photo shows
+# thin twigs below ~2 m and dense branching above).
+branches:
+  enabled: true
+  # Per culm: lowest node height (m above ground) that may carry branches.
+  min_height_m: {dist: uniform, min: 0.5, max: 1.2}
+  # Branches are generated only at nodes up to this height (sensor band; canopy is out of v1 scope).
+  max_height_m: 2.5
+  # Fraction of nodes in the band that carry branches.
+  node_probability: 0.6
+  # Branches per branching node (integers, inclusive).
+  count_per_node: {min: 1, max: 3}
+  # Successive branching nodes alternate sides (180 deg) plus this jitter.
+  side_jitter_deg: {dist: uniform, min: -40.0, max: 40.0}
+  # Azimuth offset of each branch around its node's side.
+  spread_deg: {dist: uniform, min: -35.0, max: 35.0}
+  # Angle between the branch and the culm axis at the node.
+  angle_from_culm_deg: {dist: uniform, min: 35.0, max: 70.0}
+  length_m: {dist: truncnormal, mean: 0.35, sd: 0.15, min: 0.10, max: 0.80}
+  base_diameter_m: {dist: uniform, min: 0.004, max: 0.008}
+  tip_diameter_fraction: 0.3
+  # Tip drops by droop_fraction * length (quadratic sag).
+  droop_fraction: {dist: uniform, min: 0.05, max: 0.25}
+  clearance:
+    # Branches keep the clump min_gap_m from other culms and their tip above this height;
+    # otherwise shortened by shrink_factor up to shrink_attempts times, then dropped.
+    min_tip_height_m: 0.2
+    shrink_factor: 0.7
+    shrink_attempts: 3
+  mesh:
+    sides: 4   # 24 triangles per branch with 3 rings
+    rings: 3
+
+# Planting layout (decided 2026-11-23). Grove frame: Z up, rows run along +Y,
+# row r at x = r * between_row_spacing_m; along a row, clump c sits at y = sum of c sampled in-row gaps.
+layout:
+  # grid = generated planting grid; csv = surveyed clump positions (columns row,col,x,y[,present]).
+  source: grid
+  csv_path: null
+  grid:
+    rows: 3
+    cols: 10
+    # In-row gap between consecutive clumps, drawn independently for every gap of every row.
+    # ASSUMPTION: started from the brief's Frostproof 8 ft x 12 ft; the user doubled in-row to 16 ft, then
+    # x1.5 to 24 ft mean (2026-11-23, rows looked too tightly packed). Spread (sd ~7 %, +-1.2 m) is a guess.
+    in_row_spacing_m: {dist: truncnormal, mean: 7.3152, sd: 0.5, min: 6.1, max: 8.5}
+    # ASSUMPTION: 30 ft. Was 12 ft (brief's Frostproof figure); the user asked on 2026-11-23 for rows to be
+    # farther apart than clumps within a row, so this exceeds the largest in-row gap (8.5 m).
+    between_row_spacing_m: 9.144
+  # True bearing of grove +Y (the row direction), clockwise from north. Metadata only: geometry is
+  # authored in the grove frame; world = rotate(heading) * grove + georef origin.
+  # ASSUMPTION: placeholder until the real farm's rows are measured.
+  row_heading_deg: 0.0
+  # Probability that a grid site has no clump (dead / missing plant). ASSUMPTION: off until a field count.
+  missing_rate: 0.0
+  # Offset of each clump center from its planting point: normal per axis, clamped.
+  # across = side to side (x, toward the aisles), along = along the row (y).
+  # ASSUMPTION: hand-planting error. User 2026-11-23: along sd 0.25 / cap 0.6 ("moderate");
+  # across raised to sd 0.5 / cap 0.75 for more side-to-side variation.
+  jitter: {across_sd_m: 0.5, across_max_m: 0.75, along_sd_m: 0.25, along_max_m: 0.6}
+  # Rows are not perfectly straight: lateral (x) offset A_r * sin(2*pi*y / wavelength + phase_r) per row.
+  # ASSUMPTION: "moderate" drift chosen by the user 2026-11-23 (was up to 0.15 m).
+  waviness:
+    amplitude_m: {dist: uniform, min: 0.0, max: 0.4}
+    wavelength_m: 25.0
+    phase_deg: {dist: uniform, min: 0.0, max: 360.0}
+  # Georeference of the grove origin (= ideal grid point of row 0, column 0).
+  # ASSUMPTION: approximate Frostproof, FL placeholder from the brief.
+  georef: {lat_deg: 27.7, lon_deg: -81.5, alt_m: 40.0}

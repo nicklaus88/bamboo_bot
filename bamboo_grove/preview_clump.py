@@ -13,10 +13,15 @@ from pathlib import Path
 import numpy as np
 from pxr import Usd, UsdGeom
 
+from .branches import build_branch_mesh
 from .clump import build_clump
 from .config import load_config
 from .mesh import build_culm_mesh
-from .preview_culm import write_culm
+from .preview_culm import write_culm, write_mesh
+
+CULM_COLOR = (0.55, 0.62, 0.45)
+STUMP_COLOR = (0.45, 0.35, 0.22)
+BRANCH_COLOR = (0.48, 0.52, 0.30)
 
 
 def main(argv=None):
@@ -40,13 +45,20 @@ def main(argv=None):
     for i, c in enumerate(clump.culms):
         mesh = build_culm_mesh(c, cfg.mesh)
         tris += mesh.triangle_count
-        color = (0.45, 0.35, 0.22) if c.is_stump else (0.55, 0.62, 0.45)
-        write_culm(stage, f"/Preview/Culm_{i:03d}", c, mesh, color)
+        color = STUMP_COLOR if c.is_stump else CULM_COLOR
+        xf = write_culm(stage, f"/Preview/Culm_{i:03d}", c, mesh, color)
+        bm = build_branch_mesh(c, cfg.branches) if cfg.branches is not None else None
+        if bm is not None:
+            tris += bm.triangle_count
+            write_mesh(stage, xf.GetPath().AppendChild("Branches"), bm, BRANCH_COLOR)
     stage.GetRootLayer().Save()
 
     gt = clump.ground_truth()
+    nb = [len(c.branches) for c in clump.culms if not c.is_stump]
+    short = sum(b.adjustment != "none" for c in clump.culms for b in c.branches)
     print(
         f"clump: {gt['culm_count']} culms + {gt['stump_count']} stumps, "
+        f"{sum(nb)} branches ({short} shortened, {min(nb, default=0)}-{max(nb, default=0)} per culm), "
         f"R nominal {gt['footprint_radius_nominal']:.2f} m, occupied {gt['footprint_radius_occupied']:.2f} m, "
         f"{tris} tris"
     )

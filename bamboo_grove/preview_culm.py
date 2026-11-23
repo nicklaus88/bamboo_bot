@@ -55,17 +55,24 @@ def main(argv=None):
     print(f"wrote {args.out}")
 
 
-def write_culm(stage, path: str, spec, mesh, color=(0.55, 0.62, 0.45)):
-    """Author a culm Xform (translated to its base) with a visual Mesh child. Preview only."""
-    xf = UsdGeom.Xform.Define(stage, path)
-    xf.AddTranslateOp().Set(Gf.Vec3d(*spec.base_position))
-    m = UsdGeom.Mesh.Define(stage, xf.GetPath().AppendChild("Mesh"))
+def write_mesh(stage, path, mesh, color):
+    """Author a UsdGeom.Mesh from MeshData (no subdivision, extent, display color)."""
+    m = UsdGeom.Mesh.Define(stage, path)
     m.CreatePointsAttr(Vt.Vec3fArray.FromNumpy(mesh.points))
     m.CreateFaceVertexCountsAttr(Vt.IntArray.FromNumpy(mesh.face_vertex_counts))
     m.CreateFaceVertexIndicesAttr(Vt.IntArray.FromNumpy(mesh.face_vertex_indices))
     m.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
     m.CreateExtentAttr(Vt.Vec3fArray.FromNumpy(mesh.extent()))
     m.CreateDisplayColorAttr([Gf.Vec3f(*color)])
+    return m
+
+
+def write_culm(stage, path: str, spec, mesh, color=(0.55, 0.62, 0.45), translate=None):
+    """Author a culm Xform (translated to its base, or to `translate` if the parent is offset) with a
+    visual Mesh child. Preview-level content (GT as one JSON attribute)."""
+    xf = UsdGeom.Xform.Define(stage, path)
+    xf.AddTranslateOp().Set(Gf.Vec3d(*(spec.base_position if translate is None else translate)))
+    write_mesh(stage, xf.GetPath().AppendChild("Mesh"), mesh, color)
     xf.GetPrim().CreateAttribute("bamboo:preview_gt_json", Sdf.ValueTypeNames.String).Set(json.dumps(spec.ground_truth()))
     return xf
 

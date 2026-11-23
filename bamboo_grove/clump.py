@@ -5,11 +5,12 @@ Algorithm (deterministic for a given rng state):
 2. Sample every culm (diameter, length, nodes, ...); mark ~stump_fraction of slots as stumps.
 3. Dart-throw base positions: r = R * u^(1/(2+edge_bias)), uniform angle, keeping
    surface gap >= min_gap. On repeated failure R grows by radius_growth (achieved R recorded).
-4. All culms start upright with no bow. Visit culms outside-in; give each an outward lean
+4. All culms start upright with no bow. Visit culms outside-in (globally across all clumps of a grove); give each an outward lean
    (base draw + edge_gain * r/R, azimuth outward + jitter) and its bow, and check its capsule
    chain against the *current* geometry of every other culm. On collision redraw the lean,
    then straighten (scale lean and bow). Upright is always clear because every earlier
    culm was checked against this one while it was upright, so the result never intersects.
+5. Optional low branches (branches.py) from a child rng stream, checked against other culms.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from typing import Callable
 import numpy as np
 
 from .config import Config
+from .branches import add_branches
 from .culm import CulmSpec, make_stump, sample_culm
 
 GroundFn = Callable[[float, float], float]
@@ -33,6 +35,7 @@ class ClumpSpec:
     achieved_radius: float  # after any growth during placement
     culms: list[CulmSpec]
     extra: dict = field(default_factory=dict)
+    rng: np.random.Generator | None = field(default=None, repr=False, compare=False)  # not ground truth
 
     def ground_truth(self) -> dict:
         offsets = [np.linalg.norm(c.base_position[:2] - self.center[:2]) + c.base_diameter / 2 for c in self.culms]
@@ -55,7 +58,23 @@ def build_clump(
     clump_id: str = "clump",
     ground: GroundFn = lambda x, y: 0.0,
 ) -> ClumpSpec:
-    cc, mc = cfg.clump, cfg.mesh
+    """One stand-alone clump (no neighbors): sample -> leans -> branches."""
+    clump = sample_clump(cfg, rng, center_xy, clump_id, ground)
+    index = assign_leans([clump], cfg)
+    grow_branches([clump], index, cfg)
+    return clump
+
+
+def sample_clump(
+    cfg: Config,
+    rng: np.random.Generator,
+    center_xy=(0.0, 0.0),
+    clump_id: str = "clump",
+    ground: GroundFn = lambda x, y: 0.0,
+) -> ClumpSpec:
+    """Steps 1-3: count, radius, culms, stumps, base placement. All culms are left upright with no bow;
+    the desired bow and sampled lean are kept in culm.extra for assign_leans()."""
+    cc = cfg.clump
     cx, cy = map(float, center_xy)
     center = np.array([cx, cy, ground(cx, cy)])
 
@@ -63,7 +82,7 @@ def build_clump(
     fr = cc.footprint_radius_m
     R_nom = float(np.clip(fr.a + fr.b * n + rng.normal(0.0, fr.noise_sd), fr.min, fr.max))
 
-    culms = [sample_culm(cfg.culm, rng, node_ring_max_s=mc.detail_zone_m) for _ in range(n)]
+    culms = [sample_culm(cfg.culm, rng, node_ring_max_s=cfg.mesh.detail_zone_m) for _ in range(n)]
     for c in culms:
         c.extra["_sampled_lean_deg"] = c.lean_deg
         is_stump = rng.random() < cc.stump_fraction
@@ -73,27 +92,73 @@ def build_clump(
 
     R = _place_bases(culms, rng, center, R_nom, cc, ground)
 
-    # Start upright, then assign outward leans center-out.
-    desired_bow = [c.bow_fraction for c in culms]
     for c in culms:
+        c.extra["_desired_bow"] = c.bow_fraction
         c.lean_deg, c.bow_fraction = 0.0, 0.0
-    chains = [_capsule_chain(c, cc.lean_check_segments) for c in culms]
-    radial = [np.hypot(*(c.base_position[:2] - center[:2])) for c in culms]
-    outward = [np.degrees(np.arctan2(*(c.base_position[:2] - center[:2])[::-1])) for c in culms]
+    return ClumpSpec(clump_id=clump_id, center=center, nominal_radius=R_nom, achieved_radius=R, culms=culms, rng=rng)
 
-    # Outside-in: outer culms lean away first, clearing room for inner culms to lean after them.
-    for i in np.argsort(-np.asarray(radial), kind="stable"):
-        c = culms[i]
-        others = [chains[j] for j in range(n) if j != i]
+
+class ChainIndex:
+    """Capsule chains of many culms with axis-aligned boxes, for cheap neighbor queries.
+    The box filter is conservative (box gap > clearance gap => surfaces farther apart than the gap)."""
+
+    def __init__(self, chains: list):
+        self.chains = list(chains)
+        self.boxes = np.stack([chain_box(ch) for ch in self.chains]) if self.chains else np.zeros((0, 2, 3))
+
+    def set(self, i: int, chain) -> None:
+        self.chains[i] = chain
+        self.boxes[i] = chain_box(chain)
+
+    def near(self, box: np.ndarray, gap: float, exclude: int | None = None) -> list:
+        lo, hi = box[0] - gap, box[1] + gap
+        m = np.all(self.boxes[:, 0] <= hi, axis=1) & np.all(self.boxes[:, 1] >= lo, axis=1)
+        if exclude is not None:
+            m[exclude] = False
+        return [self.chains[j] for j in np.flatnonzero(m)]
+
+
+def chain_box(chain) -> np.ndarray:
+    p0, p1, r = chain
+    lo = np.minimum(p0, p1) - r[:, None]
+    hi = np.maximum(p0, p1) + r[:, None]
+    return np.stack([lo.min(axis=0), hi.max(axis=0)])
+
+
+def assign_leans(clumps: list[ClumpSpec], cfg: Config) -> ChainIndex:
+    """Step 4 over any number of clumps: one global outside-in order (largest r/R first, ties by clump then
+    culm index). Each culm is checked against the current chains of all nearby culms of every clump.
+    Every culm is clear while upright (bases are separated), so the result never intersects.
+    Each culm's redraws use its own clump's rng. Returns the final chain index (flat culm order)."""
+    cc = cfg.clump
+    flat = [(k, i, c) for k, cl in enumerate(clumps) for i, c in enumerate(cl.culms)]
+    index = ChainIndex([_capsule_chain(c, cc.lean_check_segments) for _, _, c in flat])
+    order = []
+    for g, (k, i, c) in enumerate(flat):
+        cl = clumps[k]
+        d = c.base_position[:2] - cl.center[:2]
+        r = float(np.hypot(*d))
+        order.append((-r / cl.achieved_radius, k, i, g, r, float(np.degrees(np.arctan2(d[1], d[0])))))
+    order.sort(key=lambda t: t[:3])
+
+    for _, k, i, g, radial, outward in order:
+        cl, c = clumps[k], clumps[k].culms[i]
+        rng, R = cl.rng, cl.achieved_radius
         base_lean = c.extra.pop("_sampled_lean_deg")
+        desired_bow = c.extra.pop("_desired_bow")
+
+        def clear():
+            ch = _capsule_chain(c, cc.lean_check_segments)
+            return _clear(ch, index.near(chain_box(ch), cc.min_gap_m, exclude=g), cc.min_gap_m)
+
         adjustment = "none"
         for attempt in range(cc.lean_redraw_attempts + 1):
             if attempt > 0:
                 base_lean = float(cfg.culm.lean_deg.sample(rng))
-            c.lean_deg = min(base_lean + cc.lean_edge_gain_deg * radial[i] / R, cc.lean_max_deg)
-            c.lean_azimuth_deg = float((outward[i] + cc.lean_azimuth_jitter_deg.sample(rng)) % 360.0)
-            c.bow_fraction = desired_bow[i]
-            if _clear(_capsule_chain(c, cc.lean_check_segments), others, cc.min_gap_m):
+            c.lean_deg = min(base_lean + cc.lean_edge_gain_deg * radial / R, cc.lean_max_deg)
+            c.lean_azimuth_deg = float((outward + cc.lean_azimuth_jitter_deg.sample(rng)) % 360.0)
+            c.bow_fraction = desired_bow
+            if clear():
                 adjustment = "none" if attempt == 0 else f"redrawn:{attempt}"
                 break
         else:
@@ -105,13 +170,24 @@ def build_clump(
                 if c.lean_deg < 0.1:
                     c.lean_deg, c.bow_fraction = 0.0, 0.0
                     break
-                if _clear(_capsule_chain(c, cc.lean_check_segments), others, cc.min_gap_m):
+                if clear():
                     break
             adjustment = f"straightened:{steps}"
         c.extra["lean_adjustment"] = adjustment
-        chains[i] = _capsule_chain(c, cc.lean_check_segments)
+        index.set(g, _capsule_chain(c, cc.lean_check_segments))
+    return index
 
-    return ClumpSpec(clump_id=clump_id, center=center, nominal_radius=R_nom, achieved_radius=R, culms=culms)
+
+def grow_branches(clumps: list[ClumpSpec], index: ChainIndex, cfg: Config) -> None:
+    """Step 5 (optional): branches per clump from a child stream of the clump rng, checked against
+    nearby culms of every clump (index from assign_leans, same flat order)."""
+    if cfg.branches is None or not cfg.branches.enabled:
+        return
+    offset = 0
+    for cl in clumps:
+        # Child stream: branch draws never shift the culm/placement/lean draws.
+        add_branches(cl.culms, index, offset, cfg.branches, cfg.clump.min_gap_m, cl.rng.spawn(1)[0])
+        offset += len(cl.culms)
 
 
 def _place_bases(culms, rng, center, R, cc, ground) -> float:
