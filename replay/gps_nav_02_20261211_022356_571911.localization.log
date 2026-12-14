@@ -1,0 +1,23 @@
+[INFO] [launch]: All log files can be found below /home/nick/.ros/log/2026-12-11-20-26-24-312113-nick-laptop-68766
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gps_heading_init.py-1]: process started with pid [68822]
+[INFO] [navsat_transform_node-2]: process started with pid [68823]
+[INFO] [ekf_node-3]: process started with pid [68824]
+[ekf_node-3] [INFO] [1797038784.455524433] [a200_0305.ekf_global]: Waiting for clock to start...
+[navsat_transform_node-2] [INFO] [1797038784.463021441] [a200_0305.navsat_transform]: Waiting for clock to start...
+[gps_heading_init.py-1] [INFO] [1797038784.958920373] [a200_0305.gps_heading_init]: Waiting to drive straight for a GPS heading
+[navsat_transform_node-2] [INFO] [1797038788.942069231] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (29.64, -82.35, 0.00)
+[navsat_transform_node-2] [INFO] [1797038788.942158433] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1797038788.942288579] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[gps_heading_init.py-1] [INFO] [1797038788.996603274] [a200_0305.gps_heading_init]: Map datum set at 29.6440595, -82.3456633 (map = ENU)
+[gps_heading_init.py-1] [INFO] [1797038794.652660127] [a200_0305.gps_heading_init]: Heading initialised: odom->ENU offset -2.6 +/- 5 deg
+[gps_heading_init.py-1] [INFO] [1797038795.048813269] [a200_0305.gps_heading_init]: Heading update: correction -0.6 deg, offset -3.1 +/- 3.3 deg
+[gps_heading_init.py-1] [INFO] [1797038806.347397009] [a200_0305.gps_heading_init]: Heading update: correction +0.2 deg, offset -0.9 +/- 1.4 deg
+[gps_heading_init.py-1] [INFO] [1797038817.281448334] [a200_0305.gps_heading_init]: Heading update: correction -0.2 deg, offset +2.3 +/- 1.1 deg
+[gps_heading_init.py-1] [WARN] [1797038826.814627877] [a200_0305.gps_heading_init]: Heading measurement rejected: +22.1 deg from estimate
+[gps_heading_init.py-1] [INFO] [1797038827.813801554] [a200_0305.gps_heading_init]: Heading update: correction +0.6 deg, offset +1.5 +/- 1.2 deg
+[gps_heading_init.py-1] [WARN] [1797038832.081487734] [a200_0305.gps_heading_init]: Heading measurement rejected: +31.8 deg from estimate
+[gps_heading_init.py-1] [WARN] [1797038832.454261688] [a200_0305.gps_heading_init]: Heading measurement rejected: +14.7 deg from estimate
+[gps_heading_init.py-1] [INFO] [1797038838.147907711] [a200_0305.gps_heading_init]: Heading update: correction +0.7 deg, offset +2.8 +/- 1.2 deg
+[gps_heading_init.py-1] [WARN] [1797038840.450307858] [a200_0305.gps_heading_init]: Heading measurement rejected: +23.7 deg from estimate
+[gps_heading_init.py-1] [WARN] [1797038840.852117564] [a200_0305.gps_heading_init]: Heading measurement rejected: +14.5 deg from estimate

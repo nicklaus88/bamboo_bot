@@ -1,0 +1,15 @@
+[INFO] [launch]: All log files can be found below /home/nick/.ros/log/2026-12-11-20-27-30-053452-nick-laptop-69213
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gps_heading_init.py-1]: process started with pid [69259]
+[INFO] [navsat_transform_node-2]: process started with pid [69260]
+[INFO] [ekf_node-3]: process started with pid [69261]
+[ekf_node-3] [INFO] [1797038850.227546822] [a200_0305.ekf_global]: Waiting for clock to start...
+[navsat_transform_node-2] [INFO] [1797038850.239355372] [a200_0305.navsat_transform]: Waiting for clock to start...
+[gps_heading_init.py-1] [INFO] [1797038851.461644086] [a200_0305.gps_heading_init]: Waiting to drive straight for a GPS heading
+[gps_heading_init.py-1] [INFO] [1797038855.007924178] [a200_0305.gps_heading_init]: Map datum set at 29.6441053, -82.3456690 (map = ENU)
+[navsat_transform_node-2] [INFO] [1797038855.025981450] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (29.64, -82.35, 0.00)
+[navsat_transform_node-2] [INFO] [1797038855.026048775] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1797038855.026199046] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[gps_heading_init.py-1] [INFO] [1797038862.526090397] [a200_0305.gps_heading_init]: Heading initialised: odom->ENU offset -6.0 +/- 5 deg
+[gps_heading_init.py-1] [INFO] [1797038862.889922619] [a200_0305.gps_heading_init]: Heading update: correction -1.2 deg, offset -7.2 +/- 3.3 deg
+[gps_heading_init.py-1] [INFO] [1797038873.824023855] [a200_0305.gps_heading_init]: Heading update: correction +0.5 deg, offset -5.0 +/- 1.2 deg

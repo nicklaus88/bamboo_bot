@@ -1,0 +1,9 @@
+source /opt/ros/jazzy/setup.bash
+export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+export ROS_DOMAIN_ID=0
+export ROS_DISCOVERY_SERVER=192.168.1.2:11811
+export ROS_SUPER_CLIENT=TRUE
+unset ROS_LOCALHOST_ONLY ROS_AUTOMATIC_DISCOVERY_RANGE ROS_STATIC_PEERS
+ros2 daemon stop
+ros2 daemon start
+

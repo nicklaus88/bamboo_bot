@@ -1,0 +1,17 @@
+# Catch static transforms/URDF published before recording began.
+# Other topics use rosbag2's automatic publisher QoS matching, including cameras.
+/tf_static:
+  history: keep_last
+  depth: 100
+  reliability: reliable
+  durability: transient_local
+/a200_0305/tf_static:
+  history: keep_last
+  depth: 100
+  reliability: reliable
+  durability: transient_local
+/a200_0305/robot_description:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local

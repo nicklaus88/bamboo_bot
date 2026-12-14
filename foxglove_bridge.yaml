@@ -1,0 +1,20 @@
+# foxglove_bridge on the robot for the laptop GUI (Lichtblick), started by bringup.bash.
+# Locked down: the laptop can only see the topics below and only publish the goal relay's inputs.
+# No parameter or service access. Never the point cloud (6.3 MB/s) or goal_pose (it would
+# bypass the goal relay's checks).
+# Port 8766: Clearpath's own, unrestricted foxglove_bridge already holds 8765 from boot.
+/**:
+  ros__parameters:
+    port: 8766
+    address: 0.0.0.0
+    capabilities: [clientPublish, connectionGraph, assets]
+    topic_whitelist:
+      - '^/a200_0305/(tf|tf_static|robot_description)$'
+      - '^/a200_0305/(plan|global_costmap/costmap|nav2/mode)$'
+      - '^/a200_0305/sensors/(lidar3d_0/scan|gps_0/fix)$'
+      - '^/a200_0305/odometry/global$'
+      - '^/a200_0305/gui/.*$'
+    client_topic_whitelist:
+      - '^/a200_0305/gui/(goal_map|goal_gps|cancel)$'
+    service_whitelist: ['(?!)']   # matches nothing
+    param_whitelist: ['(?!)']

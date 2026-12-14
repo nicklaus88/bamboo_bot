@@ -1,0 +1,138 @@
+{
+ "configById": {
+  "3D!goals": {
+   "cameraState": {
+    "perspective": false,
+    "distance": 40,
+    "phi": 0,
+    "thetaOffset": 90,
+    "targetOffset": [
+     0,
+     0,
+     0
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "targetOrientation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "fovy": 45,
+    "near": 0.01,
+    "far": 5000
+   },
+   "followMode": "follow-position",
+   "followTf": "base_link",
+   "scene": {},
+   "transforms": {},
+   "layers": {},
+   "imageMode": {},
+   "topics": {
+    "/a200_0305/global_costmap/costmap": {
+     "visible": true,
+     "colorMode": "costmap"
+    },
+    "/a200_0305/plan": {
+     "visible": true
+    },
+    "/a200_0305/sensors/lidar3d_0/scan": {
+     "visible": true
+    },
+    "/a200_0305/gui/goal": {
+     "visible": false
+    },
+    "/a200_0305/robot_description": {
+     "visible": true
+    },
+    "/a200_0305/odometry/global": {
+     "visible": true
+    },
+    "/a200_0305/gui/goal_marker": {
+     "visible": true
+    }
+   },
+   "publish": {
+    "type": "pose",
+    "poseTopic": "/a200_0305/gui/goal_map",
+    "pointTopic": "/clicked_point",
+    "poseEstimateTopic": "/initialpose",
+    "poseEstimateXDeviation": 0.5,
+    "poseEstimateYDeviation": 0.5,
+    "poseEstimateThetaDeviation": 0.26179939
+   }
+  },
+  "map!gps": {
+   "disabledTopics": [],
+   "zoomLevel": 19,
+   "layer": "custom",
+   "customTileUrl": "http://localhost:8000/{z}/{x}/{y}.jpg",
+   "followTopic": "/a200_0305/sensors/gps_0/fix",
+   "center": {
+    "lat": 29.6441,
+    "lon": -82.3458
+   },
+   "topicColors": {
+    "/a200_0305/sensors/gps_0/fix": "#2196f3",
+    "/a200_0305/gui/goal_fix": "#f44336"
+   },
+   "maxNativeZoom": 19
+  },
+  "RawMessages!status": {
+   "topicPath": "/a200_0305/gui/status.data",
+   "diffTopicPath": "",
+   "diffMethod": "custom",
+   "diffEnabled": false,
+   "showFullMessageForDiff": false,
+   "autoExpandMode": "auto"
+  },
+  "Publish!gpsgoal": {
+   "topicName": "/a200_0305/gui/goal_gps",
+   "datatype": "sensor_msgs/msg/NavSatFix",
+   "buttonText": "Go to lat/lon",
+   "buttonTooltip": "Edit latitude and longitude, then press",
+   "buttonColor": "#1976d2",
+   "advancedView": true,
+   "value": "{\n \"latitude\": 29.6441,\n \"longitude\": -82.3457\n}"
+  },
+  "Publish!cancel": {
+   "topicName": "/a200_0305/gui/cancel",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "CANCEL GOAL",
+   "buttonTooltip": "Stop navigating",
+   "buttonColor": "#d32f2f",
+   "advancedView": false,
+   "value": "{\"data\": \"cancel\"}"
+  }
+ },
+ "globalVariables": {},
+ "userNodes": {},
+ "playbackConfig": {
+  "speed": 1
+ },
+ "layout": {
+  "direction": "row",
+  "splitPercentage": 60,
+  "first": "3D!goals",
+  "second": {
+   "direction": "column",
+   "splitPercentage": 50,
+   "first": "map!gps",
+   "second": {
+    "direction": "column",
+    "splitPercentage": 35,
+    "first": "RawMessages!status",
+    "second": {
+     "direction": "row",
+     "splitPercentage": 60,
+     "first": "Publish!gpsgoal",
+     "second": "Publish!cancel"
+    }
+   }
+  }
+ }
+}

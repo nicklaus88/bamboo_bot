@@ -1,0 +1,8 @@
+bags/
+images/
+test1_*/
+map_tiles/
+replay/*.npz
+**/logs/
+__pycache__/
+*.pyc

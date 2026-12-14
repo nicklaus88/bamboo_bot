@@ -1,0 +1,10 @@
+{
+  "name": "gps-goal-map",
+  "displayName": "GPS Goal Map",
+  "description": "Satellite map: click to place a GPS goal for the Husky, then press Send.",
+  "publisher": "bamboo-bot",
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "main": "./dist/extension.js",
+  "keywords": []
+}

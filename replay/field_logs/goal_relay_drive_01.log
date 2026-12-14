@@ -1,0 +1,8 @@
+[INFO] [1796968950.454596111] [a200_0305.goal_relay]: ready for goals
+[INFO] [1796969235.351396894] [a200_0305.goal_relay]: goal REJECTED: Nav2 navigate_to_pose not available (Nav2 not running?)
+[INFO] [1796969245.957611270] [a200_0305.goal_relay]: sending GPS 29.644037, -82.345333 goal: map (27.0, 6.5), 6.7 m away
+[INFO] [1796969277.363279211] [a200_0305.goal_relay]: goal reached
+[INFO] [1796969313.909507367] [a200_0305.goal_relay]: sending GPS 29.644059, -82.345585 goal: map (2.6, 8.9), 18.5 m away
+[INFO] [1796969475.918822154] [a200_0305.goal_relay]: cancel requested
+[INFO] [1796969475.950630477] [a200_0305.goal_relay]: goal cancelled
+[INFO] [1796969540.768035852] [a200_0305.goal_relay]: nothing to cancel

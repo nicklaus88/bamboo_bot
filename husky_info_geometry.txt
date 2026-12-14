@@ -1,0 +1,291 @@
+topics:
+/a200_0305/cmd_vel
+/a200_0305/controller_manager/activity
+/a200_0305/controller_manager/introspection_data/full
+/a200_0305/controller_manager/introspection_data/names
+/a200_0305/controller_manager/introspection_data/values
+/a200_0305/controller_manager/statistics/full
+/a200_0305/controller_manager/statistics/names
+/a200_0305/controller_manager/statistics/values
+/a200_0305/diagnostics
+/a200_0305/diagnostics_agg
+/a200_0305/diagnostics_toplevel_state
+/a200_0305/joint_state_broadcaster/transition_event
+/a200_0305/joy_teleop/bt_quality_stop
+/a200_0305/joy_teleop/cmd_vel
+/a200_0305/joy_teleop/joy
+/a200_0305/joy_teleop/joy/set_feedback
+/a200_0305/platform/bms/state
+/a200_0305/platform/cmd_vel
+/a200_0305/platform/cmd_vel_out
+/a200_0305/platform/driver/left/temperature
+/a200_0305/platform/driver/right/temperature
+/a200_0305/platform/dynamic_joint_states
+/a200_0305/platform/emergency_stop
+/a200_0305/platform/joint_states
+/a200_0305/platform/mcu/status
+/a200_0305/platform/mcu/status/power
+/a200_0305/platform/mcu/status/stop
+/a200_0305/platform/motors/left/temperature
+/a200_0305/platform/motors/right/temperature
+/a200_0305/platform/odom
+/a200_0305/platform/odom/filtered
+/a200_0305/platform/safety_stop
+/a200_0305/platform/transition_event
+/a200_0305/platform/wifi_connected
+/a200_0305/platform/wifi_status
+/a200_0305/rc_teleop/cmd_vel
+/a200_0305/robot_description
+/a200_0305/set_pose
+/a200_0305/tf
+/a200_0305/tf_static
+/a200_0305/twist_marker_server/cmd_vel
+/a200_0305/twist_marker_server/feedback
+/a200_0305/twist_marker_server/update
+/imu/data
+/imu/mag
+/imu/rpy
+/imu/temperature
+/a200_0305/gps_0/fix
+/a200_0305/gps_0/heading
+/a200_0305/gps_0/time_reference
+/a200_0305/gps_0/vel
+/parameter_events
+/rosout
+
+nodes:
+/a200_0305/a200_hardware
+/a200_0305/a200_status_node
+/a200_0305/battery_state_control
+/a200_0305/battery_state_estimator
+/a200_0305/clearpath_diagnostic_updater
+/a200_0305/controller_manager
+/a200_0305/diagnostic_aggregator
+/a200_0305/ekf_node
+/a200_0305/foxglove_bridge
+/a200_0305/joint_state_broadcaster
+/a200_0305/joy_node
+/a200_0305/platform_velocity_controller
+/a200_0305/realsense
+/a200_0305/robot_state_publisher
+/a200_0305/teleop_twist_joy_node
+/a200_0305/transform_listener_impl_606e746d79d0
+/a200_0305/twist_mux
+/a200_0305/twist_server_node
+/a200_0305/wireless_watcher
+/a200_0305/gps_0/nmea_navsat_driver
+
+
+service:
+/a200_0305/a200_hardware/describe_parameters
+/a200_0305/a200_hardware/get_logger_levels
+/a200_0305/a200_hardware/get_parameter_types
+/a200_0305/a200_hardware/get_parameters
+/a200_0305/a200_hardware/get_type_description
+/a200_0305/a200_hardware/list_parameters
+/a200_0305/a200_hardware/set_logger_levels
+/a200_0305/a200_hardware/set_parameters
+/a200_0305/a200_hardware/set_parameters_atomically
+/a200_0305/a200_status_node/describe_parameters
+/a200_0305/a200_status_node/get_parameter_types
+/a200_0305/a200_status_node/get_parameters
+/a200_0305/a200_status_node/get_type_description
+/a200_0305/a200_status_node/list_parameters
+/a200_0305/a200_status_node/set_parameters
+/a200_0305/a200_status_node/set_parameters_atomically
+/a200_0305/battery_state_control/describe_parameters
+/a200_0305/battery_state_control/get_parameter_types
+/a200_0305/battery_state_control/get_parameters
+/a200_0305/battery_state_control/get_type_description
+/a200_0305/battery_state_control/list_parameters
+/a200_0305/battery_state_control/set_parameters
+/a200_0305/battery_state_control/set_parameters_atomically
+/a200_0305/battery_state_estimator/describe_parameters
+/a200_0305/battery_state_estimator/get_parameter_types
+/a200_0305/battery_state_estimator/get_parameters
+/a200_0305/battery_state_estimator/get_type_description
+/a200_0305/battery_state_estimator/list_parameters
+/a200_0305/battery_state_estimator/set_parameters
+/a200_0305/battery_state_estimator/set_parameters_atomically
+/a200_0305/clearpath_diagnostic_updater/describe_parameters
+/a200_0305/clearpath_diagnostic_updater/get_parameter_types
+/a200_0305/clearpath_diagnostic_updater/get_parameters
+/a200_0305/clearpath_diagnostic_updater/get_type_description
+/a200_0305/clearpath_diagnostic_updater/list_parameters
+/a200_0305/clearpath_diagnostic_updater/set_parameters
+/a200_0305/clearpath_diagnostic_updater/set_parameters_atomically
+/a200_0305/controller_manager/cleanup_controller
+/a200_0305/controller_manager/configure_controller
+/a200_0305/controller_manager/describe_parameters
+/a200_0305/controller_manager/get_logger_levels
+/a200_0305/controller_manager/get_parameter_types
+/a200_0305/controller_manager/get_parameters
+/a200_0305/controller_manager/get_type_description
+/a200_0305/controller_manager/list_controller_types
+/a200_0305/controller_manager/list_controllers
+/a200_0305/controller_manager/list_hardware_components
+/a200_0305/controller_manager/list_hardware_interfaces
+/a200_0305/controller_manager/list_parameters
+/a200_0305/controller_manager/load_controller
+/a200_0305/controller_manager/reload_controller_libraries
+/a200_0305/controller_manager/set_hardware_component_state
+/a200_0305/controller_manager/set_logger_levels
+/a200_0305/controller_manager/set_parameters
+/a200_0305/controller_manager/set_parameters_atomically
+/a200_0305/controller_manager/switch_controller
+/a200_0305/controller_manager/unload_controller
+/a200_0305/diagnostic_aggregator/describe_parameters
+/a200_0305/diagnostic_aggregator/get_parameter_types
+/a200_0305/diagnostic_aggregator/get_parameters
+/a200_0305/diagnostic_aggregator/get_type_description
+/a200_0305/diagnostic_aggregator/list_parameters
+/a200_0305/diagnostic_aggregator/set_parameters
+/a200_0305/diagnostic_aggregator/set_parameters_atomically
+/a200_0305/ekf_node/describe_parameters
+/a200_0305/ekf_node/get_parameter_types
+/a200_0305/ekf_node/get_parameters
+/a200_0305/ekf_node/get_type_description
+/a200_0305/ekf_node/list_parameters
+/a200_0305/ekf_node/set_parameters
+/a200_0305/ekf_node/set_parameters_atomically
+/a200_0305/enable
+/a200_0305/foxglove_bridge/describe_parameters
+/a200_0305/foxglove_bridge/get_parameter_types
+/a200_0305/foxglove_bridge/get_parameters
+/a200_0305/foxglove_bridge/get_type_description
+/a200_0305/foxglove_bridge/list_parameters
+/a200_0305/foxglove_bridge/set_parameters
+/a200_0305/foxglove_bridge/set_parameters_atomically
+/a200_0305/joint_state_broadcaster/describe_parameters
+/a200_0305/joint_state_broadcaster/get_logger_levels
+/a200_0305/joint_state_broadcaster/get_parameter_types
+/a200_0305/joint_state_broadcaster/get_parameters
+/a200_0305/joint_state_broadcaster/get_type_description
+/a200_0305/joint_state_broadcaster/list_parameters
+/a200_0305/joint_state_broadcaster/set_logger_levels
+/a200_0305/joint_state_broadcaster/set_parameters
+/a200_0305/joint_state_broadcaster/set_parameters_atomically
+/a200_0305/joy_node/describe_parameters
+/a200_0305/joy_node/get_parameter_types
+/a200_0305/joy_node/get_parameters
+/a200_0305/joy_node/get_type_description
+/a200_0305/joy_node/list_parameters
+/a200_0305/joy_node/set_parameters
+/a200_0305/joy_node/set_parameters_atomically
+/a200_0305/platform_velocity_controller/describe_parameters
+/a200_0305/platform_velocity_controller/get_logger_levels
+/a200_0305/platform_velocity_controller/get_parameter_types
+/a200_0305/platform_velocity_controller/get_parameters
+/a200_0305/platform_velocity_controller/get_type_description
+/a200_0305/platform_velocity_controller/list_parameters
+/a200_0305/platform_velocity_controller/set_logger_levels
+/a200_0305/platform_velocity_controller/set_parameters
+/a200_0305/platform_velocity_controller/set_parameters_atomically
+/a200_0305/realsense/describe_parameters
+/a200_0305/realsense/get_parameter_types
+/a200_0305/realsense/get_parameters
+/a200_0305/realsense/get_type_description
+/a200_0305/realsense/list_parameters
+/a200_0305/realsense/set_parameters
+/a200_0305/realsense/set_parameters_atomically
+/a200_0305/reset
+/a200_0305/robot_state_publisher/describe_parameters
+/a200_0305/robot_state_publisher/get_parameter_types
+/a200_0305/robot_state_publisher/get_parameters
+/a200_0305/robot_state_publisher/get_type_description
+/a200_0305/robot_state_publisher/list_parameters
+/a200_0305/robot_state_publisher/set_parameters
+/a200_0305/robot_state_publisher/set_parameters_atomically
+/a200_0305/set_pose
+/a200_0305/spawner_joint_state_broadcaster/describe_parameters
+/a200_0305/spawner_joint_state_broadcaster/get_parameter_types
+/a200_0305/spawner_joint_state_broadcaster/get_parameters
+/a200_0305/spawner_joint_state_broadcaster/get_type_description
+/a200_0305/spawner_joint_state_broadcaster/list_parameters
+/a200_0305/spawner_joint_state_broadcaster/set_parameters
+/a200_0305/spawner_joint_state_broadcaster/set_parameters_atomically
+/a200_0305/teleop_twist_joy_node/describe_parameters
+/a200_0305/teleop_twist_joy_node/get_parameter_types
+/a200_0305/teleop_twist_joy_node/get_parameters
+/a200_0305/teleop_twist_joy_node/get_type_description
+/a200_0305/teleop_twist_joy_node/list_parameters
+/a200_0305/teleop_twist_joy_node/set_parameters
+/a200_0305/teleop_twist_joy_node/set_parameters_atomically
+/a200_0305/toggle
+/a200_0305/transform_listener_impl_606e746d79d0/get_type_description
+/a200_0305/twist_mux/describe_parameters
+/a200_0305/twist_mux/get_parameter_types
+/a200_0305/twist_mux/get_parameters
+/a200_0305/twist_mux/get_type_description
+/a200_0305/twist_mux/list_parameters
+/a200_0305/twist_mux/set_parameters
+/a200_0305/twist_mux/set_parameters_atomically
+/a200_0305/twist_server/get_interactive_markers
+/a200_0305/twist_server_node/describe_parameters
+/a200_0305/twist_server_node/get_parameter_types
+/a200_0305/twist_server_node/get_parameters
+/a200_0305/twist_server_node/get_type_description
+/a200_0305/twist_server_node/list_parameters
+/a200_0305/twist_server_node/set_parameters
+/a200_0305/twist_server_node/set_parameters_atomically
+/a200_0305/wireless_watcher/describe_parameters
+/a200_0305/wireless_watcher/get_parameter_types
+/a200_0305/wireless_watcher/get_parameters
+/a200_0305/wireless_watcher/get_type_description
+/a200_0305/wireless_watcher/list_parameters
+/a200_0305/wireless_watcher/set_parameters
+/a200_0305/wireless_watcher/set_parameters_atomically
+
+yaml:
+serial_number: a200-0305
+version: 0
+system:
+  hosts:
+  - hostname: cpr-a200-0305
+    ip: 192.168.131.1
+  ros2:
+    namespace: a200_0305
+    middleware:
+      implementation: rmw_fastrtps_cpp
+      discovery: server
+      servers:
+      - hostname: cpr-a200-0305
+        ip: 192.168.131.1
+        port: 11811
+        server_id: 0
+        enabled: true
+platform:
+  controller: ps4
+  attachments:
+  - name: front_bumper
+    type: a200.bumper
+    parent: front_bumper_mount
+  - name: rear_bumper
+    type: a200.bumper
+    parent: rear_bumper_mount
+  - name: top_plate
+    type: a200.top_plate
+
+zed sits 17.3 in from top plate facing to the right, 7 in away from the right side of the top plate, and the clamp is clamped on the back side of the open gap in the top plate
+gps sits 11 in from top plate on back right hand corner roughly 1 in diagonally from the corner
+
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 8087:8008 Intel Corp. Integrated Rate Matching Hub
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 002: ID 8087:8000 Intel Corp. Integrated Rate Matching Hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 002: ID 067b:2303 Prolific Technology, Inc. PL2303 Serial Port / Mobile Phone Data Cable
+Bus 003 Device 003: ID 0403:6001 Future Technology Devices International, Ltd FT232 Serial (UART) IC
+Bus 003 Device 005: ID 046d:c21f Logitech, Inc. F710 Wireless Gamepad [XInput Mode]
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 005 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 005 Device 002: ID 05e3:0610 Genesys Logic, Inc. Hub
+Bus 005 Device 003: ID 0403:6001 Future Technology Devices International, Ltd FT232 Serial (UART) IC
+Bus 006 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 006 Device 002: ID 05e3:0612 Genesys Logic, Inc. Hub
+robot@cpr-a200-0305:~$ ls -l /dev/serial/by-id/ 2>/dev/null
+total 0
+lrwxrwxrwx 1 root root 13 Oct 12 07:36 usb-FTDI_Clearpath_Robotics__gps_FTY16U1C-if00-port0 -> ../../ttyUSB2
+lrwxrwxrwx 1 root root 13 Oct 12 07:36 usb-FTDI_Clearpath_Robotics__imu_FTH7IB1P-if00-port0 -> ../../ttyUSB0
+lrwxrwxrwx 1 root root 13 Oct 12 07:36 usb-Prolific_Technology_Inc._USB-Serial_Controller-if00-port0 -> ../../ttyUSB1
+

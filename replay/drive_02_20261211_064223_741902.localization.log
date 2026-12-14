@@ -1,0 +1,27 @@
+[INFO] [launch]: All log files can be found below /home/nick/.ros/log/2026-12-11-20-31-14-630836-nick-laptop-70207
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gps_heading_init.py-1]: process started with pid [70268]
+[INFO] [navsat_transform_node-2]: process started with pid [70269]
+[INFO] [ekf_node-3]: process started with pid [70270]
+[ekf_node-3] [INFO] [1797039074.726421546] [a200_0305.ekf_global]: Waiting for clock to start...
+[navsat_transform_node-2] [INFO] [1797039074.732029838] [a200_0305.navsat_transform]: Waiting for clock to start...
+[gps_heading_init.py-1] [INFO] [1797039075.168397384] [a200_0305.gps_heading_init]: Waiting to drive straight for a GPS heading
+[navsat_transform_node-2] [INFO] [1797039079.304410236] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (0.00, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1797039079.304477235] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1797039079.304597488] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[navsat_transform_node-2] [INFO] [1797039079.337744934] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (29.64, -82.35, 0.00)
+[navsat_transform_node-2] [INFO] [1797039079.337865568] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1797039079.337973878] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[navsat_transform_node-2] [ERROR] [1797039079.371414518] [a200_0305.navsat_transform]: Could not obtain map -> base_link transform. Will not remove offset of navsat device from robot's origin
+[gps_heading_init.py-1] [INFO] [1797039079.391705416] [a200_0305.gps_heading_init]: Map datum set at 29.6441423, -82.3459098 (map = ENU)
+[ekf_node-3] [ERROR] [1797039080.958098068] [a200_0305.ekf_global]: Could not obtain transform from odom->base_link
+[navsat_transform_node-2] [ERROR] [1797039081.071033481] [a200_0305.navsat_transform]: Could not obtain map -> base_link transform. Will not remove offset of navsat device from robot's origin
+[gps_heading_init.py-1] [INFO] [1797039135.476524253] [a200_0305.gps_heading_init]: Heading initialised: odom->ENU offset +75.9 +/- 5 deg
+[gps_heading_init.py-1] [INFO] [1797039135.846726133] [a200_0305.gps_heading_init]: Heading update: correction +0.1 deg, offset +76.0 +/- 3.2 deg
+[gps_heading_init.py-1] [INFO] [1797039159.346393975] [a200_0305.gps_heading_init]: Heading update: correction -0.2 deg, offset +78.9 +/- 1.7 deg
+[ekf_node-3] [ERROR] [1797039165.976537226] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.89007183300000003445seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[gps_heading_init.py-1] [WARN] [1797039225.014054245] [a200_0305.gps_heading_init]: Heading measurement rejected: -25.3 deg from estimate
+[gps_heading_init.py-1] [WARN] [1797039257.481613124] [a200_0305.gps_heading_init]: Heading measurement rejected: -22.4 deg from estimate
+[gps_heading_init.py-1] [INFO] [1797039258.480936605] [a200_0305.gps_heading_init]: Heading update: correction -18.2 deg, offset +60.7 +/- 1.6 deg
+[gps_heading_init.py-1] [INFO] [1797039270.281946466] [a200_0305.gps_heading_init]: Heading update: correction +0.1 deg, offset +57.2 +/- 0.9 deg
+[gps_heading_init.py-1] [INFO] [1797039284.049338676] [a200_0305.gps_heading_init]: Heading update: correction -0.5 deg, offset +56.4 +/- 1.0 deg
