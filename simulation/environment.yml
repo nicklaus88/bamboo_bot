@@ -1,0 +1,18 @@
+# Conda env for the bamboo grove generator + Isaac Sim 6.2 (DGX Spark, aarch64).
+#   conda env create -f environment.yml
+#   conda activate bamboo
+name: bamboo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://pypi.nvidia.com
+      - isaacsim[all,extscache]==6.2.0.0
+      - numpy
+      - pyyaml
+      - pytest
+variables:
+  # Isaac Sim on aarch64 needs libgomp loaded before other shared libs.
+  LD_PRELOAD: /lib/aarch64-linux-gnu/libgomp.so.1

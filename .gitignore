@@ -1,8 +1,15 @@
+# Robot / field data (large, kept local)
 bags/
 images/
 test1_*/
 map_tiles/
 replay/*.npz
 **/logs/
+
+# Simulation output
+out/
+
+# Python
 __pycache__/
 *.pyc
+.pytest_cache/
