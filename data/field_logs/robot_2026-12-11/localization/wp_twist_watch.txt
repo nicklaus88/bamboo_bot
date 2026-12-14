@@ -1,0 +1,1 @@
+max |vx| 0.0000 m/s, max |wz| 0.0000 rad/s

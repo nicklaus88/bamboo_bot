@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Field bringup ON THE ROBOT: localization + recording, GPS heading gate, then Nav2.
 #
-#   bash ~/nav2/scripts/bringup.bash [run_name] [--drive] [--points] [--no-zero] [--manual-heading DEG]
+#   bash ~/bamboo_bot/navigation/scripts/bringup.bash [run_name] [--drive] [--points] [--no-zero] [--manual-heading DEG]
 #
 #   --drive   Nav2 publishes to cmd_vel and DRIVES THE ROBOT (asks for confirmation).
 #             Without it, Nav2 publishes to nav2_test_cmd_vel, which nothing listens to.
-#   Other options go to ~/localization/scripts/field_run.bash (owned by the localization setup).
+#   Other options go to localization/scripts/field_run.bash (owned by the localization setup).
 #
 # Order: 1. keep the robot still while the gyros zero  2. drive straight a few metres with the
 # joystick (>0.15 m/s) until the GPS heading is set  3. Nav2 starts; send waypoints
@@ -25,7 +25,7 @@ if [[ $topic == cmd_vel ]]; then
 fi
 
 # Refuse to start on top of an earlier run: two localization stacks would both publish map->odom.
-for f in "$here/logs/nav2.pid" "$here/logs/bridge.pid" ~/localization/logs/field_run.pid; do
+for f in "$here/logs/nav2.pid" "$here/logs/bridge.pid" "$here/../localization/logs/field_run.pid"; do
   p=$(cat "$f" 2>/dev/null) && kill -0 "$p" 2>/dev/null &&
     { echo "ABORT: still running from an earlier start (pid $p in $f). Stop that first." >&2; exit 1; }
 done
@@ -60,7 +60,7 @@ if ! kill -0 "$(cat "$here/logs/bridge.pid" 2>/dev/null)" 2>/dev/null; then
   rm -f "$here/logs/bridge.pid"
 fi
 
-bash ~/localization/scripts/field_run.bash "${fr_args[@]}" &
+bash "$here/../localization/scripts/field_run.bash" "${fr_args[@]}" &
 fr_pid=$!
 
 echo "Waiting for the GPS heading: drive straight a few metres above 0.15 m/s with the joystick,"
@@ -83,6 +83,6 @@ bash "$here/scripts/nav2_start.bash" "$topic" &
 ns_pid=$!
 wait "$ns_pid" || exit 1
 ns_pid=""
-echo "READY. Send waypoints, e.g. python3 ~/localization/nodes/gps_waypoints.py send <file.yaml>."
+echo "READY. Send waypoints, e.g. python3 ~/bamboo_bot/localization/nodes/gps_waypoints.py send <file.yaml>."
 echo "Ctrl+C to stop everything."
 wait "$fr_pid"

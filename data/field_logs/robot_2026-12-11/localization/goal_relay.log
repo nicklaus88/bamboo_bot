@@ -1,0 +1,6 @@
+[INFO] [1796970873.176974827] [a200_0305.goal_relay]: ready for goals
+[INFO] [1796971571.698151885] [a200_0305.goal_relay]: sending GPS 29.644531, -82.346128 goal: map (-21.1, 43.0), 25.9 m away
+[INFO] [1796971631.952710092] [a200_0305.goal_relay]: goal reached
+[INFO] [1796971726.622810299] [a200_0305.goal_relay]: sending GPS 29.644512, -82.346412 goal: map (-48.7, 41.0), 29.2 m away
+[INFO] [1796971834.538596964] [a200_0305.goal_relay]: cancel requested
+[INFO] [1796971834.567339050] [a200_0305.goal_relay]: goal cancelled

@@ -1,0 +1,3 @@
+waypoints:
+- {name: test1, lat: 29.64408097, lon: -82.34581047}
+- {name: test2, lat: 29.6441081, lon: -82.34581047}

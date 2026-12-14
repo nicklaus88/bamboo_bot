@@ -1,6 +1,6 @@
 # Record teleop runs for Foxglove
 
-Runs on: **laptop or robot** (robot path `~/teleop-recorder`). Commands are run from the repo root (`~/Bamboo Bot`) unless marked as on the Husky.
+Runs on: **laptop or robot** (robot path `~/bamboo_bot/recording`). Commands are run from the repo root (`~/Bamboo Bot`) unless marked as on the Husky.
 Files: `nodes/record_teleop.py`, `config/recording_qos.yaml`, `tests/test_record_teleop.py` (`python3 -m unittest discover -v -s recording/tests`).
 
 `record_teleop.py` wraps Jazzy's `ros2 bag record` with the Husky topic list and
@@ -15,7 +15,7 @@ Connect to Netgear Wi-Fi. In one local terminal:
 
 ```bash
 source platform/scripts/connect_husky.bash
-python3 recording/nodes/record_teleop.py --name hallway_01 --output-dir data/bags
+python3 recording/nodes/record_teleop.py --name hallway_01
 ```
 
 Wait for rosbag to report subscriptions for commands, odometry, IMU, GPS and
@@ -31,7 +31,7 @@ available immediately. Begin driving after recording has started. End driving,
 then press Ctrl+C in the recorder terminal once and let it finish writing.
 Its indexes and metadata must be finalized before opening the file.
 
-Recordings are saved in `<output-dir>/<label>_<timestamp>/`. The default is `recording/bags/`; on the laptop pass `--output-dir data/bags` (shown above) so all runs live in one place. The
+Recordings are saved in `<output-dir>/<label>_<timestamp>/`. The default is `data/bags/` in the repo, on both the laptop and the robot. The
 directory contains `metadata.yaml` and one or more `.mcap` files. Output names
 include microseconds; existing folders are never intentionally overwritten.
 To select another drive, use `--output-dir /path/to/recordings`.
@@ -51,31 +51,26 @@ and lets you add the full lidar point cloud (~6.5 MB/s, too heavy for Wi-Fi):
 python3 nodes/record_teleop.py --name field_01 --extra-topic /a200_0305/sensors/lidar3d_0/points
 ```
 
-Copy
-the `nodes/` and `config/` folders to `~/teleop-recorder` on the Husky:
-
-```bash
-ssh robot@192.168.1.2 'mkdir -p /home/robot/teleop-recorder'
-scp -r recording/nodes recording/config robot@192.168.1.2:/home/robot/teleop-recorder/
-```
+The recorder is already on the Husky in `~/bamboo_bot/recording` (deployed with
+`git push robot main`; see the root README).
 
 In the Husky SSH terminal (use tmux if recording must survive SSH disconnection):
 
 ```bash
-cd /home/robot/teleop-recorder
+cd ~/bamboo_bot/recording
 source /etc/clearpath/setup.bash
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 export ROS_DOMAIN_ID=0
 export ROS_DISCOVERY_SERVER=127.0.0.1:11811
 export ROS_SUPER_CLIENT=TRUE
 unset ROS_LOCALHOST_ONLY ROS_AUTOMATIC_DISCOVERY_RANGE ROS_STATIC_PEERS
-python3 recording/nodes/record_teleop.py --name hallway_01 --output-dir data/bags
+python3 recording/nodes/record_teleop.py --name hallway_01
 ```
 
 After stopping the recorder, copy the whole run folder back to the laptop:
 
 ```bash
-scp -r robot@192.168.1.2:/home/robot/teleop-recorder/bags/hallway_01_TIMESTAMP data/bags/
+rsync -a robot@192.168.1.2:bamboo_bot/data/bags/hallway_01_TIMESTAMP data/bags/
 ```
 
 Replace `hallway_01_TIMESTAMP` with the actual folder name. The robot still

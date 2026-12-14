@@ -1,0 +1,389 @@
+[INFO] [launch]: All log files can be found below /home/robot/.ros/log/2026-12-11-06-45-19-364742-cpr-a200-0305-4532
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [4542]
+[INFO] [planner_server-2]: process started with pid [4543]
+[INFO] [smoother_server-3]: process started with pid [4544]
+[INFO] [behavior_server-4]: process started with pid [4545]
+[INFO] [bt_navigator-5]: process started with pid [4546]
+[INFO] [waypoint_follower-6]: process started with pid [4547]
+[INFO] [lifecycle_manager-7]: process started with pid [4548]
+[INFO] [ros2-8]: process started with pid [4549]
+[lifecycle_manager-7] [INFO] [1796971519.816473972] [a200_0305.lifecycle_manager_navigation]: Creating
+[lifecycle_manager-7] [INFO] [1796971519.827201449] [a200_0305.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-1] [INFO] [1796971519.892405789] [a200_0305.controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1796971519.901709254] [a200_0305.planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1796971519.912919319] [a200_0305.planner_server]: Creating
+[bt_navigator-5] [INFO] [1796971519.917758017] [a200_0305.bt_navigator]: 
+[bt_navigator-5] 	bt_navigator lifecycle node launched. 
+[bt_navigator-5] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1796971519.921434930] [a200_0305.controller_server]: Creating controller server
+[bt_navigator-5] [INFO] [1796971519.922229968] [a200_0305.bt_navigator]: Creating
+[planner_server-2] [INFO] [1796971519.933950450] [a200_0305.global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1796971519.936939865] [a200_0305.global_costmap.global_costmap]: Creating Costmap
+[waypoint_follower-6] [INFO] [1796971519.953782298] [a200_0305.waypoint_follower]: 
+[waypoint_follower-6] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-6] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-3] [INFO] [1796971519.954764802] [a200_0305.smoother_server]: 
+[smoother_server-3] 	smoother_server lifecycle node launched. 
+[smoother_server-3] 	Waiting on external lifecycle transitions to activate
+[smoother_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-4] [INFO] [1796971519.956682396] [a200_0305.behavior_server]: 
+[behavior_server-4] 	behavior_server lifecycle node launched. 
+[behavior_server-4] 	Waiting on external lifecycle transitions to activate
+[behavior_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-6] [INFO] [1796971519.959472574] [a200_0305.waypoint_follower]: Creating
+[controller_server-1] [INFO] [1796971519.964375515] [a200_0305.local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1796971519.966136118] [a200_0305.local_costmap.local_costmap]: Creating Costmap
+[smoother_server-3] [INFO] [1796971519.968910531] [a200_0305.smoother_server]: Creating smoother server
+[lifecycle_manager-7] [INFO] [1796971521.831450300] [a200_0305.lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[lifecycle_manager-7] [INFO] [1796971523.831829415] [a200_0305.lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[lifecycle_manager-7] [INFO] [1796971525.024006761] [a200_0305.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-7] [INFO] [1796971525.024139158] [a200_0305.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1796971525.029656570] [a200_0305.controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1796971525.029728166] [a200_0305.controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1796971525.031671941] [a200_0305.controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1796971525.034899348] [a200_0305.controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-1] [INFO] [1796971525.035008310] [a200_0305.local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1796971525.080479474] [a200_0305.local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-1] [INFO] [1796971525.114249978] [a200_0305.local_costmap.local_costmap]: Subscribed to Topics: lidar_points
+[controller_server-1] [INFO] [1796971525.151672318] [a200_0305.local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-1] [INFO] [1796971525.151852318] [a200_0305.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1796971525.157608031] [a200_0305.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1796971525.259472244] [a200_0305.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-1] [INFO] [1796971525.266372901] [a200_0305.controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1796971525.273762186] [a200_0305.controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1796971525.278581018] [a200_0305.controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1796971525.301515545] [a200_0305.controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1796971525.370498747] [a200_0305.controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-7] [INFO] [1796971525.555495871] [a200_0305.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1796971526.283332155] [a200_0305.planner_server]: Configuring
+[planner_server-2] [INFO] [1796971526.283430037] [a200_0305.global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1796971526.315148456] [a200_0305.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-2] [INFO] [1796971526.335553590] [a200_0305.global_costmap.global_costmap]: Subscribed to Topics: lidar_points
+[planner_server-2] [INFO] [1796971526.382288963] [a200_0305.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-2] [INFO] [1796971526.382438952] [a200_0305.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1796971526.394649820] [a200_0305.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-2] [INFO] [1796971526.484416610] [a200_0305.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-2] [INFO] [1796971526.484508537] [a200_0305.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1796971526.487043499] [a200_0305.planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-7] [INFO] [1796971526.595554698] [a200_0305.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-3] [INFO] [1796971526.596169768] [a200_0305.smoother_server]: Configuring smoother server
+[smoother_server-3] [INFO] [1796971526.729059649] [a200_0305.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-3] [INFO] [1796971526.732167388] [a200_0305.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-7] [INFO] [1796971526.783593004] [a200_0305.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-4] [INFO] [1796971526.789035272] [a200_0305.behavior_server]: Configuring
+[behavior_server-4] [INFO] [1796971526.839632144] [a200_0305.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-4] [INFO] [1796971526.848986313] [a200_0305.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-4] [INFO] [1796971526.881042008] [a200_0305.behavior_server]: Configuring spin
+[behavior_server-4] [INFO] [1796971526.914871329] [a200_0305.behavior_server]: Configuring wait
+[lifecycle_manager-7] [INFO] [1796971526.967358386] [a200_0305.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-5] [INFO] [1796971526.970006513] [a200_0305.bt_navigator]: Configuring
+[bt_navigator-5] [INFO] [1796971527.029929173] [a200_0305.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-5] [WARN] [1796971527.066015350] [a200_0305.bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[bt_navigator-5] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-5] [INFO] [1796971527.711553188] [a200_0305.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-7] [INFO] [1796971527.946629555] [a200_0305.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-6] [INFO] [1796971527.948428775] [a200_0305.waypoint_follower]: Configuring
+[waypoint_follower-6] [INFO] [1796971528.179628710] [a200_0305.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-6] [INFO] [1796971528.183029234] [a200_0305.waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-7] [INFO] [1796971528.190120124] [a200_0305.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1796971528.204647857] [a200_0305.controller_server]: Activating
+[controller_server-1] [INFO] [1796971528.204749529] [a200_0305.local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1796971528.204798231] [a200_0305.local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1796971528.208280937] [a200_0305.local_costmap.local_costmap]: start
+[controller_server-1] [INFO] [1796971528.320739421] [a200_0305.controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1796971528.320847026] [a200_0305.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1796971528.439501905] [a200_0305.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-7] [INFO] [1796971528.439596834] [a200_0305.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1796971528.440476960] [a200_0305.planner_server]: Activating
+[planner_server-2] [INFO] [1796971528.440565842] [a200_0305.global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1796971528.440591743] [a200_0305.global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1796971528.440748145] [a200_0305.global_costmap.global_costmap]: start
+[planner_server-2] [INFO] [1796971528.646330171] [a200_0305.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1796971528.657691511] [a200_0305.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1796971528.775955672] [a200_0305.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-7] [INFO] [1796971528.776042854] [a200_0305.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-3] [INFO] [1796971528.777795073] [a200_0305.smoother_server]: Activating
+[smoother_server-3] [INFO] [1796971528.777870494] [a200_0305.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1796971529.309477325] [a200_0305.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-7] [INFO] [1796971529.309557597] [a200_0305.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-4] [INFO] [1796971529.310054404] [a200_0305.behavior_server]: Activating
+[behavior_server-4] [INFO] [1796971529.310159506] [a200_0305.behavior_server]: Activating spin
+[behavior_server-4] [INFO] [1796971529.310204775] [a200_0305.behavior_server]: Activating wait
+[behavior_server-4] [INFO] [1796971529.310252069] [a200_0305.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1796971529.685651413] [a200_0305.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-7] [INFO] [1796971529.685967135] [a200_0305.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-5] [INFO] [1796971529.686656748] [a200_0305.bt_navigator]: Activating
+[bt_navigator-5] [INFO] [1796971530.088822368] [a200_0305.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1796971530.302141729] [a200_0305.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-7] [INFO] [1796971530.303034658] [a200_0305.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-6] [INFO] [1796971530.303599363] [a200_0305.waypoint_follower]: Activating
+[waypoint_follower-6] [INFO] [1796971530.303754554] [a200_0305.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-7] [INFO] [1796971530.415780732] [a200_0305.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-7] [INFO] [1796971530.415893213] [a200_0305.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-7] [INFO] [1796971530.415945375] [a200_0305.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-2] [INFO] [1796971541.493405998] [a200_0305.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-5] [INFO] [1796971571.700001967] [a200_0305.bt_navigator]: Begin navigating from current location (-0.52, 27.32) to (-21.15, 43.05)
+[controller_server-1] [INFO] [1796971571.721579903] [a200_0305.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1796971571.721665576] [a200_0305.controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+[controller_server-1] [WARN] [1796971571.721703174] [a200_0305.controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-1] [INFO] [1796971572.821867596] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971573.821867085] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971574.821865330] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971575.821869581] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971576.921871927] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971577.921869316] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971578.921868156] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971579.921871617] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971581.021875348] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971582.021871240] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971583.021873991] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971584.121877548] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971585.121874470] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971586.121892545] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971587.221847848] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971588.221871283] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971589.221870737] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971590.221896529] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971591.321869908] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971592.321870153] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971593.321870252] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971594.321893542] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971595.421881511] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971596.421842707] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971597.421885317] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971598.421873574] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971599.521871334] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971600.521879979] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971601.521898792] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971602.521867123] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971603.621870460] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971604.621870595] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971605.621870377] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971606.621879715] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971607.721868693] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971608.721868335] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971609.721868193] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971610.721870383] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971611.821872299] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971612.821873098] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971613.821885041] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971614.921897014] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971615.921866789] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971616.921895039] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971617.921878367] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971619.021870486] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971620.021906041] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971621.021870737] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971622.121895985] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971623.121869199] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971624.121868765] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971625.121880767] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971626.221876830] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971627.221892531] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971628.221915973] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971629.221871281] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971630.321874061] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971631.321846156] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971631.921913416] [a200_0305.controller_server]: Reached the goal!
+[bt_navigator-5] [INFO] [1796971631.950534448] [a200_0305.bt_navigator]: Goal succeeded
+[bt_navigator-5] [INFO] [1796971726.624177282] [a200_0305.bt_navigator]: Begin navigating from current location (-19.53, 43.21) to (-48.68, 40.98)
+[controller_server-1] [INFO] [1796971726.645292399] [a200_0305.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO] [1796971727.745512716] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971728.745513117] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971729.745509632] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971730.845525101] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971731.845513252] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971732.845515677] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971733.845506146] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971734.945509838] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971735.945506818] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971736.945491989] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971738.045506228] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971739.045579950] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971740.045509727] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971741.045512751] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971742.145520004] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971743.145518961] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971744.145519692] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971745.145461559] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971746.245514024] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971747.245511146] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971748.245489303] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971749.345506121] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971750.345508086] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971751.345494435] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971752.345507670] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971753.445586504] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971754.445508474] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971755.445523333] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971756.445507550] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971757.545507326] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971758.545515721] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971759.545509564] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971760.545543289] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971761.645514061] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971762.645510589] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971763.645510083] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971764.745496034] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971765.745510846] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971766.745512299] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971767.745547729] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971768.845971433] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971769.845525719] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971770.845526194] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971771.845503366] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971772.945518665] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971773.945509304] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971774.945515661] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971776.045519383] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971777.045508542] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971778.045511550] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971779.045505432] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971780.145511074] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971781.145511535] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971782.145517906] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971783.245506415] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971784.245764962] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971785.245536959] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971786.245556802] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971787.345507838] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971788.345506929] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971789.345507433] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971790.445512104] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971791.445525424] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971792.445513841] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971793.445524472] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971794.545508315] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971795.545509445] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971796.545507014] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971797.645509546] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971798.645653352] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971799.645514083] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971800.645513482] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971801.745514258] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971802.745516360] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971803.745514133] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971804.745520823] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971805.845516293] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971806.845514450] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971807.845514333] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971808.845511160] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971809.945485182] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971810.945507321] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971811.945513518] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971812.945511770] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971814.045506375] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971815.045512593] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971816.045506768] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971817.145513731] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971818.145508103] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971819.145508615] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971820.145506863] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971821.245509017] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971822.245515924] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971823.245614839] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [ERROR] [1796971823.447413435] [a200_0305.controller_server]: Failed to make progress
+[controller_server-1] [WARN] [1796971823.447550706] [a200_0305.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1796971823.464776624] [a200_0305.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-1] [INFO] [1796971823.467082183] [a200_0305.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO] [1796971824.267562677] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971825.367561251] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971826.368043004] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971827.367589088] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971828.367563770] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971829.467563246] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971830.467562512] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971831.467564347] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971832.467559469] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796971833.567572818] [a200_0305.controller_server]: Passing new path to controller.
+[controller_server-1] [ERROR] [1796971833.567946149] [a200_0305.controller_server]: Failed to make progress
+[controller_server-1] [WARN] [1796971833.568072892] [a200_0305.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-1] [INFO] [1796971833.594724048] [a200_0305.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-2] [INFO] [1796971833.596005891] [a200_0305.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-1] [INFO] [1796971833.664884944] [a200_0305.controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-5] [ERROR] [1796971834.564978584] [a200_0305.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-5] [INFO] [1796971834.565169770] [a200_0305.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-5] [INFO] [1796971834.566053347] [a200_0305.bt_navigator]: Goal canceled
+[controller_server-1] [INFO] [1796971834.565169423] [a200_0305.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-1] [INFO] [1796971834.565228142] [a200_0305.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[lifecycle_manager-7] [INFO] [1796972060.994519019] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-7] [INFO] [1796972060.994605034] [a200_0305.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-7] [INFO] [1796972060.994704670] [a200_0305.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[waypoint_follower-6] [INFO] [1796972060.994519068] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-6] [INFO] [1796972060.994625149] [a200_0305.waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-6] [INFO] [1796972060.994732192] [a200_0305.waypoint_follower]: Deactivating
+[waypoint_follower-6] [INFO] [1796972060.994776923] [a200_0305.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[behavior_server-4] [INFO] [1796972060.994542819] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-4] [INFO] [1796972060.994628430] [a200_0305.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-4] [INFO] [1796972060.994731639] [a200_0305.behavior_server]: Deactivating
+[behavior_server-4] [INFO] [1796972060.994771694] [a200_0305.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[planner_server-2] [INFO] [1796972060.994762587] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-2] [INFO] [1796972060.994815591] [a200_0305.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-2] [INFO] [1796972060.994903190] [a200_0305.planner_server]: Deactivating
+[planner_server-2] [INFO] [1796972060.994952279] [a200_0305.global_costmap.global_costmap]: Deactivating
+[smoother_server-3] [INFO] [1796972060.994854401] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-3] [INFO] [1796972060.994934627] [a200_0305.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-3] [INFO] [1796972060.995027771] [a200_0305.smoother_server]: Deactivating
+[smoother_server-3] [INFO] [1796972060.995065919] [a200_0305.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[bt_navigator-5] [INFO] [1796972060.996438059] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-5] [INFO] [1796972060.996521259] [a200_0305.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-5] [INFO] [1796972060.996664219] [a200_0305.bt_navigator]: Deactivating
+[bt_navigator-5] [INFO] [1796972060.996725791] [a200_0305.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[controller_server-1] [INFO] [1796972060.996518965] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1796972060.996567588] [a200_0305.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-1] [INFO] [1796972060.996926899] [a200_0305.controller_server]: Deactivating
+[controller_server-1] [INFO] [1796972060.996977277] [a200_0305.controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1796972060.997014766] [a200_0305.local_costmap.local_costmap]: Deactivating
+[behavior_server-4] [INFO] [1796972061.005146283] [a200_0305.behavior_server]: Cleaning up
+[bt_navigator-5] [INFO] [1796972061.011365235] [a200_0305.bt_navigator]: Cleaning up
+[waypoint_follower-6] [INFO] [1796972061.015129600] [a200_0305.waypoint_follower]: Cleaning up
+[smoother_server-3] [INFO] [1796972061.015392740] [a200_0305.smoother_server]: Cleaning up
+[controller_server-1] [INFO] [1796972061.016756568] [a200_0305.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[planner_server-2] [INFO] [1796972061.043015936] [a200_0305.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1796972061.043101794] [a200_0305.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[controller_server-1] [INFO] [1796972061.051546123] [a200_0305.controller_server]: Cleaning up
+[controller_server-1] [INFO] [1796972061.051618952] [a200_0305.controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1796972061.051733755] [a200_0305.local_costmap.local_costmap]: Cleaning up
+[behavior_server-4] [INFO] [1796972061.061596541] [a200_0305.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[planner_server-2] [INFO] [1796972061.106036501] [a200_0305.planner_server]: Cleaning up
+[smoother_server-3] [INFO] [1796972061.242889967] [a200_0305.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[smoother_server-3] [INFO] [1796972061.326266238] [a200_0305.smoother_server]: Destroying
+[waypoint_follower-6] [INFO] [1796972061.365583460] [a200_0305.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[waypoint_follower-6] [INFO] [1796972061.404070072] [a200_0305.waypoint_follower]: Destroying
+[behavior_server-4] [INFO] [1796972061.453233806] [a200_0305.behavior_server]: Destroying
+[planner_server-2] [INFO] [1796972061.474725120] [a200_0305.global_costmap.global_costmap]: Cleaning up
+[planner_server-2] [INFO] [1796972061.677746407] [a200_0305.planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1796972061.680520788] [a200_0305.planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[lifecycle_manager-7] [INFO] [1796972061.843363988] [a200_0305.lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[controller_server-1] [INFO] [1796972061.905814912] [a200_0305.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1796972062.009201377] [a200_0305.local_costmap.local_costmap]: Destroying
+[INFO] [smoother_server-3]: process has finished cleanly [pid 4544]
+[planner_server-2] [INFO] [1796972062.034044066] [a200_0305.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-2] [INFO] [1796972062.079892441] [a200_0305.global_costmap.global_costmap]: Destroying
+[INFO] [waypoint_follower-6]: process has finished cleanly [pid 4547]
+[INFO] [behavior_server-4]: process has finished cleanly [pid 4545]
+[ERROR] [ros2-8]: process has died [pid 4549, exit code 15, cmd 'ros2 topic pub -r 1 --qos-durability transient_local --qos-depth 1 /a200_0305/nav2/mode std_msgs/msg/String {data: drive}'].
+[controller_server-1] [INFO] [1796972062.203768935] [a200_0305.controller_server]: Destroying
+[INFO] [lifecycle_manager-7]: process has finished cleanly [pid 4548]
+[planner_server-2] [INFO] [1796972062.293113858] [a200_0305.planner_server]: Destroying
+[INFO] [controller_server-1]: process has finished cleanly [pid 4542]
+[bt_navigator-5] [INFO] [1796972062.588096412] [a200_0305.bt_navigator]: Completed Cleaning up
+[bt_navigator-5] [INFO] [1796972062.588170596] [a200_0305.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [planner_server-2]: process has finished cleanly [pid 4543]
+[bt_navigator-5] [INFO] [1796972062.602344289] [a200_0305.bt_navigator]: Destroying
+[INFO] [bt_navigator-5]: process has finished cleanly [pid 4546]

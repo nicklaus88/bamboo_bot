@@ -1,0 +1,26 @@
+[INFO] [launch]: All log files can be found below /home/robot/.ros/log/2026-12-11-05-52-23-528374-cpr-a200-0305-54922
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gps_heading_init.py-1]: process started with pid [54934]
+[INFO] [navsat_transform_node-2]: process started with pid [54935]
+[INFO] [ekf_node-3]: process started with pid [54936]
+[gps_heading_init.py-1] [INFO] [1796968344.807489492] [a200_0305.gps_heading_init]: Waiting to drive straight for a GPS heading
+[gps_heading_init.py-1] [WARN] [1796968345.154591178] [a200_0305.gps_heading_init]: TEST ONLY: MANUAL HEADING 0.0 deg ENU (0 = east, 90 = north) assumed, not measured. Do not use for real navigation.
+[navsat_transform_node-2] [INFO] [1796968345.678418951] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (0.00, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796968345.678528414] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796968345.678614981] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[navsat_transform_node-2] [INFO] [1796968345.711734095] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (29.64, -82.35, 0.00)
+[navsat_transform_node-2] [INFO] [1796968345.711778121] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796968345.711815861] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[gps_heading_init.py-1] [INFO] [1796968345.816214317] [a200_0305.gps_heading_init]: Map datum set at 29.6440837, -82.3456845 (map = ENU)
+[ekf_node-3] [ERROR] [1796968427.574968198] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.32835402699999999276seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[navsat_transform_node-2] [INFO] [1796968718.107131069] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1796968718.107138831] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [navsat_transform_node-2]: sending signal 'SIGINT' to process[navsat_transform_node-2]
+[INFO] [gps_heading_init.py-1]: sending signal 'SIGINT' to process[gps_heading_init.py-1]
+[ekf_node-3] [INFO] [1796968718.114892469] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[navsat_transform_node-2] [INFO] [1796968718.119586145] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [gps_heading_init.py-1]: process has died [pid 54934, exit code -2, cmd '/home/robot/localization/gps_heading_init.py --ros-args -r __node:=gps_heading_init -r __ns:=/a200_0305 --params-file /home/robot/localization/husky_localization.yaml --params-file /tmp/launch_params_zg9hyqw8 --params-file /tmp/launch_params_2jjt6xg_ -r gps/fix:=sensors/gps_0/fix -r gps/vel:=sensors/gps_0/vel -r odometry/filtered:=platform/odom/filtered'].
+[INFO] [navsat_transform_node-2]: process has finished cleanly [pid 54935]
+[INFO] [ekf_node-3]: process has finished cleanly [pid 54936]

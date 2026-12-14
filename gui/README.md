@@ -5,7 +5,7 @@ Runs on: **laptop**. Files: `config/lichtblick_layout.json` (layout), `extension
 `localization/nodes/goal_relay.py` and the bridge config `navigation/config/foxglove_bridge.yaml`.
 
 ## Connect
-1. Start the robot stack (`navigation/scripts/bringup.bash`, on the robot `~/nav2/bringup.bash`, or `start_drive.sh` from the laptop). It also starts the GUI bridge.
+1. Start the robot stack (`navigation/scripts/bringup.bash`, on the robot `~/bamboo_bot/navigation/scripts/bringup.bash`, or `start_drive.sh` from the laptop). It also starts the GUI bridge.
 2. In Lichtblick: **Open connection → Foxglove WebSocket → `ws://192.168.1.2:8766`**.
    Port 8766 exists only while bringup is running; Clearpath's own bridge on 8765 is not used.
 3. First time only: **Layouts → Import from file… → `gui/config/lichtblick_layout.json`**.
@@ -25,7 +25,7 @@ Runs on: **laptop**. Files: `config/lichtblick_layout.json` (layout), `extension
 - **CANCEL GOAL** stops the current goal. A new goal replaces the running one.
 
 ## Needs on the robot
-`localization/nodes/goal_relay.py` running (on the robot from `~/localization`, started with `-r __ns:=/a200_0305 -r /tf:=tf -r /tf_static:=tf_static`),
+`localization/nodes/goal_relay.py` running (on the robot from `~/bamboo_bot/localization`, started with `-r __ns:=/a200_0305 -r /tf:=tf -r /tf_static:=tf_static`),
 plus localization and Nav2 (bringup).
 
 ## Map imagery (offline)

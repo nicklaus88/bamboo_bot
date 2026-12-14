@@ -22,13 +22,13 @@ Every robot/laptop module uses the same subfolders (only those it needs):
 `scripts/` bash entry points · `launch/` ROS 2 launch files · `config/` YAML/JSON/BT XML ·
 `nodes/` Python nodes and CLIs · `tests/` unit tests · `tools/` offline analysis ·
 `docs/` notes · `logs/` runtime output (gitignored). Scripts and launch files find files relative to
-their **module root**, so a module folder can be copied to the robot as a whole.
+their **module root**; modules reach each other with relative paths (`$here/../<module>`).
 
 | Laptop folder | Robot folder | Runs on |
 |---|---|---|
-| `localization/` | `~/localization` | robot (tools: laptop) |
-| `navigation/` | `~/nav2` | robot |
-| `recording/` | `~/teleop-recorder` | robot or laptop |
+| `localization/` | `~/bamboo_bot/localization` | robot (tools: laptop) |
+| `navigation/` | `~/bamboo_bot/navigation` | robot |
+| `recording/` | `~/bamboo_bot/recording` | robot or laptop |
 | `teleop/`, `gui/`, `platform/scripts/` | — | laptop |
 | `platform/config/robot.yaml` | `/etc/clearpath/robot.yaml` | robot |
 
@@ -38,16 +38,22 @@ bash start_drive.sh [run_name]      # tile server + goal_relay + Nav2 bringup in
 ```
 Manual pieces: `source platform/scripts/connect_husky.bash`, then see each module's README.
 
-## Deployment status
-As of 2026-12-13 the robot still runs the **old flat layout** (e.g. `~/nav2/bringup.bash`,
-`~/localization/goal_relay.py`). The laptop copies of `navigation/scripts/*.bash` and
-`localization/scripts/field_run.bash` already use the new layout, so redeploy whole modules
-before running them on the robot:
+## Deploying to the robot
+The robot (no Wi-Fi; reach it over the cable or the Netgear router, no internet needed) has a
+git checkout of this repo at `~/bamboo_bot`. It holds only what the robot runs: the sparse-checkout
+patterns are in `platform/scripts/robot_sparse_checkout.txt` (no simulation, gui, teleop,
+analysis tools, tests or docs). Commit on the laptop, then:
 ```bash
-ssh robot@192.168.1.2 'for d in nav2 localization teleop-recorder; do mv ~/$d ~/$d.flat.bak; done'
-scp -r navigation   robot@192.168.1.2:nav2
-scp -r localization robot@192.168.1.2:localization
-scp -r recording    robot@192.168.1.2:teleop-recorder
+git push robot main        # the robot's working tree updates on push
 ```
-Old robot logs and bags stay in the `.flat.bak` folders. Then update the robot paths in
-`start_drive.sh` (the comment there names them).
+Recordings on the robot go to `~/bamboo_bot/data/bags/` (same as `data/bags/` here); copy runs back with
+`rsync -a robot@192.168.1.2:bamboo_bot/data/bags/<run> data/bags/`.
+
+One-time setup (already done 2026-12-14), for reference:
+```bash
+ssh robot@192.168.1.2 'git init -b main ~/bamboo_bot && cd ~/bamboo_bot &&
+  git config receive.denyCurrentBranch updateInstead &&
+  git sparse-checkout set --no-cone --stdin' < platform/scripts/robot_sparse_checkout.txt
+git remote add robot robot@192.168.1.2:bamboo_bot
+git push robot main
+```

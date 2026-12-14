@@ -1,0 +1,31 @@
+[INFO] [launch]: All log files can be found below /home/robot/.ros/log/2026-12-11-06-42-18-155181-cpr-a200-0305-3504
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gps_heading_init.py-1]: process started with pid [3510]
+[INFO] [navsat_transform_node-2]: process started with pid [3511]
+[INFO] [ekf_node-3]: process started with pid [3512]
+[gps_heading_init.py-1] [INFO] [1796971339.052827646] [a200_0305.gps_heading_init]: Waiting to drive straight for a GPS heading
+[navsat_transform_node-2] [INFO] [1796971340.469984382] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (0.00, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796971340.470132600] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796971340.470238797] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[navsat_transform_node-2] [INFO] [1796971340.503634456] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (29.64, -82.35, 0.00)
+[navsat_transform_node-2] [INFO] [1796971340.503701394] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796971340.504352339] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[gps_heading_init.py-1] [INFO] [1796971340.610132541] [a200_0305.gps_heading_init]: Map datum set at 29.6441427, -82.3459097 (map = ENU)
+[gps_heading_init.py-1] [INFO] [1796971515.062753020] [a200_0305.gps_heading_init]: Heading initialised: odom->ENU offset -108.5 +/- 5 deg
+[gps_heading_init.py-1] [INFO] [1796971516.173117746] [a200_0305.gps_heading_init]: Heading update: correction +0.1 deg, offset -108.5 +/- 3.2 deg
+[ekf_node-3] [ERROR] [1796971522.020498596] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.040260201000000002403seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[gps_heading_init.py-1] [INFO] [1796971526.396584363] [a200_0305.gps_heading_init]: Heading update: correction +0.1 deg, offset -105.8 +/- 1.5 deg
+[gps_heading_init.py-1] [WARN] [1796971887.383961536] [a200_0305.gps_heading_init]: Heading measurement rejected: -24.3 deg from estimate
+[gps_heading_init.py-1] [WARN] [1796971895.987677626] [a200_0305.gps_heading_init]: Heading measurement rejected: -21.9 deg from estimate
+[gps_heading_init.py-1] [INFO] [1796971897.185276750] [a200_0305.gps_heading_init]: Heading update: correction -17.6 deg, offset -123.4 +/- 1.6 deg
+[gps_heading_init.py-1] [INFO] [1796971919.472588530] [a200_0305.gps_heading_init]: Heading update: correction -1.8 deg, offset -125.3 +/- 1.3 deg
+[gps_heading_init.py-1] [INFO] [1796971932.674416052] [a200_0305.gps_heading_init]: Heading update: correction -1.0 deg, offset -126.3 +/- 1.1 deg
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [navsat_transform_node-2]: sending signal 'SIGINT' to process[navsat_transform_node-2]
+[INFO] [gps_heading_init.py-1]: sending signal 'SIGINT' to process[gps_heading_init.py-1]
+[ekf_node-3] [INFO] [1796972064.036951703] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[navsat_transform_node-2] [INFO] [1796972064.037600148] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 3512, exit code -2, cmd '/opt/ros/jazzy/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_global -r __ns:=/a200_0305 --params-file /home/robot/localization/husky_localization.yaml --params-file /tmp/launch_params_7kn_e7pg -r /tf:=tf -r /tf_static:=tf_static -r odometry/filtered:=odometry/global'].
+[ERROR] [navsat_transform_node-2]: process has died [pid 3511, exit code -2, cmd '/opt/ros/jazzy/lib/robot_localization/navsat_transform_node --ros-args -r __node:=navsat_transform -r __ns:=/a200_0305 --params-file /home/robot/localization/husky_localization.yaml --params-file /tmp/launch_params_r73wxk35 -r /tf:=tf -r /tf_static:=tf_static -r imu:=gps_heading/imu -r gps/fix:=sensors/gps_0/fix -r odometry/filtered:=odometry/global'].
+[ERROR] [gps_heading_init.py-1]: process has died [pid 3510, exit code -2, cmd '/home/robot/localization/gps_heading_init.py --ros-args -r __node:=gps_heading_init -r __ns:=/a200_0305 --params-file /home/robot/localization/husky_localization.yaml --params-file /tmp/launch_params_l06ems6b --params-file /tmp/launch_params_8gzatugx -r gps/fix:=sensors/gps_0/fix -r gps/vel:=sensors/gps_0/vel -r odometry/filtered:=platform/odom/filtered'].

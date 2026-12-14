@@ -1,0 +1,40 @@
+[INFO] [launch]: All log files can be found below /home/robot/.ros/log/2026-12-11-06-04-46-285292-cpr-a200-0305-58360
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gps_heading_init.py-1]: process started with pid [58366]
+[INFO] [navsat_transform_node-2]: process started with pid [58367]
+[INFO] [ekf_node-3]: process started with pid [58368]
+[gps_heading_init.py-1] [INFO] [1796969087.171243874] [a200_0305.gps_heading_init]: Waiting to drive straight for a GPS heading
+[navsat_transform_node-2] [INFO] [1796969088.695719216] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (0.00, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796969088.695842819] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796969088.695936842] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[navsat_transform_node-2] [INFO] [1796969089.395724712] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (29.64, -82.35, 0.00)
+[navsat_transform_node-2] [INFO] [1796969089.395771973] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796969089.395816036] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[gps_heading_init.py-1] [INFO] [1796969089.425547930] [a200_0305.gps_heading_init]: Map datum set at 29.6439783, -82.3456120 (map = ENU)
+[gps_heading_init.py-1] [INFO] [1796969178.996655267] [a200_0305.gps_heading_init]: Heading initialised: odom->ENU offset +159.2 +/- 4 deg
+[gps_heading_init.py-1] [WARN] [1796969183.475119044] [a200_0305.gps_heading_init]: Heading measurement rejected: +153.8 deg from estimate
+[gps_heading_init.py-1] [WARN] [1796969184.589399765] [a200_0305.gps_heading_init]: Heading measurement rejected: +158.4 deg from estimate
+[ekf_node-3] [ERROR] [1796969185.418358277] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.3308849289999999943seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ekf_node-3] [ERROR] [1796969186.524647058] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.036992273999999998602seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ekf_node-3] [ERROR] [1796969236.929768665] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.37540129199999999754seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ekf_node-3] [ERROR] [1796969237.507791364] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.087187307000000005552seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ekf_node-3] [ERROR] [1796969239.949570048] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.36231580099999999289seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[gps_heading_init.py-1] [INFO] [1796969461.594099663] [a200_0305.gps_heading_init]: Heading update: correction +97.1 deg, offset -103.7 +/- 3.3 deg
+[gps_heading_init.py-1] [WARN] [1796969515.874762704] [a200_0305.gps_heading_init]: Heading measurement rejected: -111.1 deg from estimate
+[gps_heading_init.py-1] [WARN] [1796969516.996111370] [a200_0305.gps_heading_init]: Heading measurement rejected: -111.6 deg from estimate
+[gps_heading_init.py-1] [INFO] [1796969518.082348938] [a200_0305.gps_heading_init]: Heading update: correction -25.5 deg, offset -129.2 +/- 3.1 deg
+[gps_heading_init.py-1] [WARN] [1796969519.202002029] [a200_0305.gps_heading_init]: Heading measurement rejected: -87.1 deg from estimate
+[gps_heading_init.py-1] [WARN] [1796969521.484307466] [a200_0305.gps_heading_init]: Heading measurement rejected: +77.5 deg from estimate
+[gps_heading_init.py-1] [WARN] [1796969523.799867721] [a200_0305.gps_heading_init]: Heading measurement rejected: +51.7 deg from estimate
+[gps_heading_init.py-1] [WARN] [1796969524.997130214] [a200_0305.gps_heading_init]: Heading measurement rejected: +52.1 deg from estimate
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [navsat_transform_node-2]: sending signal 'SIGINT' to process[navsat_transform_node-2]
+[INFO] [gps_heading_init.py-1]: sending signal 'SIGINT' to process[gps_heading_init.py-1]
+[navsat_transform_node-2] [INFO] [1796969551.603407635] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1796969551.604040860] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[navsat_transform_node-2] [INFO] [1796969551.614421635] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1796969551.615127153] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [gps_heading_init.py-1]: process has died [pid 58366, exit code -2, cmd '/home/robot/localization/gps_heading_init.py --ros-args -r __node:=gps_heading_init -r __ns:=/a200_0305 --params-file /home/robot/localization/husky_localization.yaml --params-file /tmp/launch_params_6lty3yut --params-file /tmp/launch_params_e6g4ctye -r gps/fix:=sensors/gps_0/fix -r gps/vel:=sensors/gps_0/vel -r odometry/filtered:=platform/odom/filtered'].
+[INFO] [ekf_node-3]: process has finished cleanly [pid 58368]
+[INFO] [navsat_transform_node-2]: process has finished cleanly [pid 58367]

@@ -1,0 +1,94 @@
+Starting localization stack (log: /home/robot/localization/logs/wp_stationary_test_20261211_033312.log)
+Recording. Drive: >= 10 m straight first, then your route, return to start, stop 1 min.
+Recording folder: /home/robot/teleop-recorder/bags/wp_stationary_test_20261211_033318_617851
+Selected topics (topics appearing later are discovered automatically):
+  /a200_0305/cmd_vel
+  /a200_0305/platform/cmd_vel
+  /a200_0305/platform/cmd_vel_out
+  /a200_0305/joy_teleop/cmd_vel
+  /a200_0305/joy_teleop/joy
+  /a200_0305/rc_teleop/cmd_vel
+  /a200_0305/platform/odom
+  /a200_0305/platform/odom/filtered
+  /a200_0305/platform/joint_states
+  /a200_0305/platform/dynamic_joint_states
+  /a200_0305/platform/emergency_stop
+  /a200_0305/platform/safety_stop
+  /a200_0305/platform/bms/state
+  /a200_0305/diagnostics
+  /a200_0305/diagnostics_agg
+  /a200_0305/diagnostics_toplevel_state
+  /a200_0305/tf
+  /a200_0305/tf_static
+  /a200_0305/robot_description
+  /a200_0305/sensors/imu_0/data
+  /a200_0305/sensors/imu_0/mag
+  /a200_0305/sensors/imu_0/rpy
+  /a200_0305/sensors/gps_0/fix
+  /a200_0305/sensors/gps_0/vel
+  /a200_0305/sensors/gps_0/heading
+  /a200_0305/sensors/gps_0/time_reference
+  /a200_0305/sensors/lidar3d_0/scan
+  /tf
+  /tf_static
+  /rosout
+  /a200_0305/odometry/global
+  /a200_0305/odometry/gps
+  /a200_0305/gps/filtered
+  /a200_0305/gps_heading/imu
+  /a200_0305/platform/mcu/status/power
+
+ros2 bag record --storage mcap --storage-preset-profile zstd_fast --output /home/robot/teleop-recorder/bags/wp_stationary_test_20261211_033318_617851 --qos-profile-overrides-path /home/robot/teleop-recorder/recording_qos.yaml --disable-keyboard-controls --topics /a200_0305/cmd_vel /a200_0305/platform/cmd_vel /a200_0305/platform/cmd_vel_out /a200_0305/joy_teleop/cmd_vel /a200_0305/joy_teleop/joy /a200_0305/rc_teleop/cmd_vel /a200_0305/platform/odom /a200_0305/platform/odom/filtered /a200_0305/platform/joint_states /a200_0305/platform/dynamic_joint_states /a200_0305/platform/emergency_stop /a200_0305/platform/safety_stop /a200_0305/platform/bms/state /a200_0305/diagnostics /a200_0305/diagnostics_agg /a200_0305/diagnostics_toplevel_state /a200_0305/tf /a200_0305/tf_static /a200_0305/robot_description /a200_0305/sensors/imu_0/data /a200_0305/sensors/imu_0/mag /a200_0305/sensors/imu_0/rpy /a200_0305/sensors/gps_0/fix /a200_0305/sensors/gps_0/vel /a200_0305/sensors/gps_0/heading /a200_0305/sensors/gps_0/time_reference /a200_0305/sensors/lidar3d_0/scan /tf /tf_static /rosout /a200_0305/odometry/global /a200_0305/odometry/gps /a200_0305/gps/filtered /a200_0305/gps_heading/imu /a200_0305/platform/mcu/status/power
+Free disk space: 87.2 GiB. Stop with Ctrl+C and wait for the recorder to finish.
+Start driving only after the recorder reports subscriptions to the required topics.
+Missing topics are not an error to rosbag: check IMU, GPS, lidar and odometry message counts after recording.
+After stopping: ros2 bag info /home/robot/teleop-recorder/bags/wp_stationary_test_20261211_033318_617851
+Foxglove: Open local file and select the .mcap file(s) inside that folder.
+[INFO] [1796959999.830565674] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796959999.834831259] [rosbag2_recorder]: Starting recording to '/home/robot/teleop-recorder/bags/wp_stationary_test_20261211_033318_617851'
+[INFO] [1796959999.838325094] [rosbag2_recorder]: Subscribed to topic '/rosout'
+[INFO] [1796959999.838538959] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796959999.838577656] [rosbag2_recorder]: Recording...
+[INFO] [1796959999.838624937] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796960000.912009475] [rosbag2_recorder]: Subscribed to topic '/a200_0305/platform/cmd_vel_out'
+[INFO] [1796960000.915590483] [rosbag2_recorder]: Subscribed to topic '/a200_0305/platform/cmd_vel'
+[INFO] [1796960000.927681028] [rosbag2_recorder]: Subscribed to topic '/a200_0305/odometry/global'
+[INFO] [1796960000.933437298] [rosbag2_recorder]: Subscribed to topic '/a200_0305/platform/bms/state'
+[INFO] [1796960000.935873385] [rosbag2_recorder]: Subscribed to topic '/a200_0305/joy_teleop/joy'
+[INFO] [1796960000.938416733] [rosbag2_recorder]: Subscribed to topic '/a200_0305/joy_teleop/cmd_vel'
+[INFO] [1796960000.941116268] [rosbag2_recorder]: Subscribed to topic '/a200_0305/platform/joint_states'
+[INFO] [1796960000.941708150] [rosbag2_recorder]: Overriding subscription profile for /a200_0305/robot_description
+[INFO] [1796960000.944127470] [rosbag2_recorder]: Subscribed to topic '/a200_0305/robot_description'
+[INFO] [1796960000.946837024] [rosbag2_recorder]: Subscribed to topic '/a200_0305/sensors/gps_0/fix'
+[INFO] [1796960000.948525956] [rosbag2_recorder]: Subscribed to topic '/a200_0305/platform/odom'
+[INFO] [1796960000.950982516] [rosbag2_recorder]: Subscribed to topic '/a200_0305/sensors/imu_0/mag'
+[INFO] [1796960000.954851334] [rosbag2_recorder]: Subscribed to topic '/a200_0305/platform/mcu/status/power'
+[INFO] [1796960000.960406065] [rosbag2_recorder]: Subscribed to topic '/a200_0305/diagnostics'
+[INFO] [1796960000.962060112] [rosbag2_recorder]: Subscribed to topic '/a200_0305/diagnostics_toplevel_state'
+[INFO] [1796960000.963885448] [rosbag2_recorder]: Subscribed to topic '/a200_0305/odometry/gps'
+[INFO] [1796960000.965448667] [rosbag2_recorder]: Subscribed to topic '/a200_0305/diagnostics_agg'
+[INFO] [1796960000.967227447] [rosbag2_recorder]: Subscribed to topic '/a200_0305/sensors/gps_0/vel'
+[INFO] [1796960000.969017143] [rosbag2_recorder]: Subscribed to topic '/a200_0305/gps/filtered'
+[INFO] [1796960000.971157417] [rosbag2_recorder]: Subscribed to topic '/a200_0305/gps_heading/imu'
+[INFO] [1796960000.973501206] [rosbag2_recorder]: Subscribed to topic '/a200_0305/platform/emergency_stop'
+[INFO] [1796960000.975608661] [rosbag2_recorder]: Subscribed to topic '/a200_0305/platform/odom/filtered'
+[INFO] [1796960000.977152179] [rosbag2_recorder]: Subscribed to topic '/a200_0305/sensors/imu_0/data'
+[INFO] [1796960000.981750595] [rosbag2_recorder]: Subscribed to topic '/a200_0305/sensors/lidar3d_0/scan'
+[INFO] [1796960000.984357243] [rosbag2_recorder]: Subscribed to topic '/a200_0305/sensors/gps_0/heading'
+[INFO] [1796960000.986334195] [rosbag2_recorder]: Subscribed to topic '/a200_0305/sensors/imu_0/rpy'
+[INFO] [1796960000.989583268] [rosbag2_recorder]: Subscribed to topic '/a200_0305/sensors/gps_0/time_reference'
+[INFO] [1796960000.990583383] [rosbag2_recorder]: Overriding subscription profile for /a200_0305/tf_static
+[INFO] [1796960000.995518908] [rosbag2_recorder]: Subscribed to topic '/a200_0305/tf_static'
+[WARN] [1796960000.996885378] [rosbag2_storage]: Some, but not all, publishers on topic "/a200_0305/tf" are offering RMW_QOS_POLICY_DURABILITY_TRANSIENT_LOCAL. Falling back to RMW_QOS_POLICY_DURABILITY_VOLATILE as it will connect to all publishers. Previously-published latched messages will not be retrieved.
+[INFO] [1796960000.998412988] [rosbag2_recorder]: Subscribed to topic '/a200_0305/tf'
+[INFO] [1796960001.005169019] [rosbag2_recorder]: Subscribed to topic '/a200_0305/platform/dynamic_joint_states'
+
+Stopping...
+[INFO] [1796960377.613343051] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796960377.613607376] [rosbag2_recorder]: Pausing recording.
+[INFO] [1796960377.616860411] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796960377.662496147] [rosbag2_recorder]: Recording stopped
+[WARN] [1796960377.662574973] [rosbag2_recorder]: Number of messages lost on the transport layer: 2
+[INFO] [1796960377.681063020] [rosbag2_recorder]: Event publisher thread: Exited
+Done. Localization log: /home/robot/localization/logs/wp_stationary_test_20261211_033312.log
+(heading was never initialised: drive >= 8 m straight)

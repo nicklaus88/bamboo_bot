@@ -1,0 +1,10 @@
+/*
+!/*/
+!/start_drive.sh
+/platform/README.md
+/platform/config/
+/localization/
+!/localization/tools/
+/navigation/
+/recording/
+!/recording/tests/

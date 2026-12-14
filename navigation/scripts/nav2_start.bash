@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs ON THE ROBOT: start Nav2 detached and wait until it is active.
-#   bash ~/nav2/scripts/nav2_start.bash [cmd_vel_topic]    (default nav2_test_cmd_vel: drives nothing)
-# Stop with ~/nav2/scripts/nav2_stop.bash. Log: ~/nav2/logs/nav2.log
+#   bash ~/bamboo_bot/navigation/scripts/nav2_start.bash [cmd_vel_topic]    (default nav2_test_cmd_vel: drives nothing)
+# Stop with navigation/scripts/nav2_stop.bash. Log: navigation/logs/nav2.log
 source /etc/clearpath/setup.bash >/dev/null 2>&1
 export ROS_SUPER_CLIENT=TRUE
 ns=/a200_0305; topic=${1:-nav2_test_cmd_vel}

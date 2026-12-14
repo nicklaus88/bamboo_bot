@@ -1,0 +1,28 @@
+[INFO] [launch]: All log files can be found below /home/robot/.ros/log/2026-12-11-03-33-12-987556-cpr-a200-0305-22559
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gps_heading_init.py-1]: process started with pid [22563]
+[INFO] [navsat_transform_node-2]: process started with pid [22564]
+[INFO] [ekf_node-3]: process started with pid [22565]
+[gps_heading_init.py-1] [INFO] [1796959993.869892327] [a200_0305.gps_heading_init]: Waiting to drive straight for a GPS heading
+[navsat_transform_node-2] [INFO] [1796959994.715838508] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (0.00, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796959994.715980659] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796959994.716087831] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[navsat_transform_node-2] [ERROR] [1796959994.749332896] [a200_0305.navsat_transform]: Could not obtain map -> base_link transform. Will not remove offset of navsat device from robot's origin
+[gps_heading_init.py-1] [WARN] [1796959994.784547337] [a200_0305.gps_heading_init]: TEST ONLY: MANUAL HEADING 0.0 deg ENU (0 = east, 90 = north) assumed, not measured. Do not use for real navigation.
+[navsat_transform_node-2] [INFO] [1796959994.915879646] [a200_0305.navsat_transform]: Datum (latitude, longitude, altitude) is (29.64, -82.35, 0.00)
+[navsat_transform_node-2] [INFO] [1796959994.915997952] [a200_0305.navsat_transform]: Datum Local Cartesian coordinate is (0 north, 0.00, 0.00)
+[navsat_transform_node-2] [INFO] [1796959994.916058607] [a200_0305.navsat_transform]: Corrected for magnetic declination of 0, user-specified offset of 0 and meridian convergence of 0. Transform heading factor is now 0
+[gps_heading_init.py-1] [INFO] [1796959995.114966602] [a200_0305.gps_heading_init]: Map datum set at 29.6440725, -82.3458280 (map = ENU)
+[ekf_node-3] [ERROR] [1796960052.454115159] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.33144247399999998693seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ekf_node-3] [ERROR] [1796960071.633409024] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.27726483800000001345seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ekf_node-3] [ERROR] [1796960197.919161452] [a200_0305.ekf_global]: Failed to meet update rate! Took 0.32989066000000000223seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[ekf_node-3] [INFO] [1796960378.616627814] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[navsat_transform_node-2] [INFO] [1796960378.616673540] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [navsat_transform_node-2]: sending signal 'SIGINT' to process[navsat_transform_node-2]
+[INFO] [gps_heading_init.py-1]: sending signal 'SIGINT' to process[gps_heading_init.py-1]
+[navsat_transform_node-2] [INFO] [1796960378.626631529] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 22565, exit code -2, cmd '/opt/ros/jazzy/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_global -r __ns:=/a200_0305 --params-file /home/robot/localization/husky_localization.yaml --params-file /tmp/launch_params_m2qq58h_ -r /tf:=tf -r /tf_static:=tf_static -r odometry/filtered:=odometry/global'].
+[ERROR] [gps_heading_init.py-1]: process has died [pid 22563, exit code -2, cmd '/home/robot/localization/gps_heading_init.py --ros-args -r __node:=gps_heading_init -r __ns:=/a200_0305 --params-file /home/robot/localization/husky_localization.yaml --params-file /tmp/launch_params_32fokb1f --params-file /tmp/launch_params_a65ie0sv -r gps/fix:=sensors/gps_0/fix -r gps/vel:=sensors/gps_0/vel -r odometry/filtered:=platform/odom/filtered'].
+[INFO] [navsat_transform_node-2]: process has finished cleanly [pid 22564]

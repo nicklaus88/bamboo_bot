@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Field run on the Husky: zero the gyros, start GPS localization, record everything.
 #
-#   bash ~/localization/scripts/field_run.bash [run_name] [--no-zero] [--points] [--manual-heading DEG]
+#   bash ~/bamboo_bot/localization/scripts/field_run.bash [run_name] [--no-zero] [--points] [--manual-heading DEG]
 #
 # --manual-heading DEG: TEST ONLY, for a parked robot. Assume the robot faces DEG (ENU:
 #   0 = east, 90 = north) instead of measuring it by driving.
 #
 # Keep the robot STILL until "Recording" is printed (gyro zeroing needs ~5 s of stillness).
-# Stop with Ctrl+C, or when started detached: kill -TERM $(cat ~/localization/logs/field_run.pid). It stops the
+# Stop with Ctrl+C, or when started detached: kill -TERM $(cat ~/bamboo_bot/localization/logs/field_run.pid). It stops the
 # recorder first so the bag is finalised, then the localization stack.
-# Recordings: ~/teleop-recorder/bags/<run_name>_<timestamp>/
-# Localization log: ~/localization/logs/<run_name>_<timestamp>.log
+# Recordings: ~/bamboo_bot/data/bags/<run_name>_<timestamp>/
+# Localization log: ~/bamboo_bot/localization/logs/<run_name>_<timestamp>.log
 source /etc/clearpath/setup.bash >/dev/null 2>&1  # before set -u: setup scripts use unset variables
 set -euo pipefail
 set -m  # job control: background jobs keep SIGINT (non-interactive bash would ignore it)
@@ -28,7 +28,7 @@ while (( $# )); do
 done
 
 here="$(cd "$(dirname "$0")/.." && pwd)"  # module root
-recorder=~/teleop-recorder/nodes/record_teleop.py
+recorder="$here/../recording/nodes/record_teleop.py"
 ns=/a200_0305
 stamp="$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$here/logs"

@@ -1,0 +1,92 @@
+[INFO] [1796971328.774483473] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.6.0@)
+[2026-12-11T06:42:08Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8766
+[INFO] [1796971328.776116643] [foxglove_bridge]: Server listening on port 8766
+[INFO] [1796971330.278530624] [foxglove_bridge]: Advertising new channel 2 for topic "/a200_0305/tf_static"
+[INFO] [1796971330.278609161] [foxglove_bridge]: Advertising new channel 3 for topic "/a200_0305/tf"
+[INFO] [1796971330.278768265] [foxglove_bridge]: Advertising new channel 4 for topic "/a200_0305/sensors/lidar3d_0/scan"
+[INFO] [1796971330.279009504] [foxglove_bridge]: Advertising new channel 5 for topic "/a200_0305/sensors/gps_0/fix"
+[INFO] [1796971330.279093207] [foxglove_bridge]: Advertising new channel 6 for topic "/a200_0305/robot_description"
+[INFO] [1796971330.279107845] [foxglove_bridge]: Advertising new channel 7 for topic "/a200_0305/gui/status"
+[INFO] [1796971330.279810375] [foxglove_bridge]: Advertising new channel 8 for topic "/a200_0305/gui/goal_marker"
+[INFO] [1796971330.279831241] [foxglove_bridge]: Advertising new channel 9 for topic "/a200_0305/gui/goal_fix"
+[INFO] [1796971330.279899525] [foxglove_bridge]: Advertising new channel 10 for topic "/a200_0305/gui/goal"
+[INFO] [1796971330.781329124] [foxglove_bridge]: Advertising new channel 11 for topic "/a200_0305/odometry/global"
+[INFO] [1796971330.781397469] [foxglove_bridge]: Advertising new channel 12 for topic "/a200_0305/gui/goal_map"
+[INFO] [1796971330.781421024] [foxglove_bridge]: Advertising new channel 13 for topic "/a200_0305/nav2/mode"
+[INFO] [1796971330.781441774] [foxglove_bridge]: Advertising new channel 14 for topic "/a200_0305/gui/goal_gps"
+[INFO] [1796971330.781466989] [foxglove_bridge]: Advertising new channel 15 for topic "/a200_0305/gui/cancel"
+[INFO] [1796971526.956267573] [foxglove_bridge]: Advertising new channel 16 for topic "/a200_0305/plan"
+[INFO] [1796971526.956613274] [foxglove_bridge]: Advertising new channel 17 for topic "/a200_0305/global_costmap/costmap"
+[2026-12-11T06:45:48Z INFO  foxglove::websocket::server] Registered client 192.168.1.4:48276
+[INFO] [1796971548.856996890] [foxglove_bridge]: received connection graph subscribe request
+[INFO] [1796971548.887540911] [foxglove_bridge]: Client ID 1 is advertising "/a200_0305/gui/goal_gps" (sensor_msgs/msg/NavSatFix) on channel 1 with encoding "cdr"
+[INFO] [1796971548.892099504] [foxglove_bridge]: publishing connection graph
+[INFO] [1796971548.906096952] [foxglove_bridge]: Client ID 1 is advertising "/a200_0305/gui/goal_map" (geometry_msgs/PoseStamped) on channel 2 with encoding "cdr"
+[INFO] [1796971548.911298913] [foxglove_bridge]: Client ID 1 is advertising "/clicked_point" (geometry_msgs/PointStamped) on channel 3 with encoding "cdr"
+[INFO] [1796971548.918450780] [foxglove_bridge]: Client ID 1 is advertising "/initialpose" (geometry_msgs/PoseWithCovarianceStamped) on channel 4 with encoding "cdr"
+[INFO] [1796971549.013157631] [foxglove_bridge]: received subscribe request for channel 5 from client 1
+[INFO] [1796971549.016726211] [foxglove_bridge]: Created ROS subscription on /a200_0305/sensors/gps_0/fix (sensor_msgs/msg/NavSatFix) for channel 5
+[INFO] [1796971549.016904033] [foxglove_bridge]: received subscribe request for channel 9 from client 1
+[INFO] [1796971549.022889858] [foxglove_bridge]: Created ROS subscription on /a200_0305/gui/goal_fix (sensor_msgs/msg/NavSatFix) for channel 9
+[INFO] [1796971549.023063671] [foxglove_bridge]: received subscribe request for channel 7 from client 1
+[INFO] [1796971549.028405094] [foxglove_bridge]: Created ROS subscription on /a200_0305/gui/status (std_msgs/msg/String) for channel 7
+[INFO] [1796971549.051139905] [foxglove_bridge]: Client ID 1 is no longer advertising /a200_0305/gui/goal_map (1 subscribers) on channel 2
+[INFO] [1796971549.051314850] [foxglove_bridge]: Client ID 1 is no longer advertising /clicked_point (0 subscribers) on channel 3
+[INFO] [1796971549.051392475] [foxglove_bridge]: Client ID 1 is no longer advertising /initialpose (0 subscribers) on channel 4
+[INFO] [1796971549.069629077] [foxglove_bridge]: Client ID 1 is advertising "/a200_0305/gui/cancel" (std_msgs/msg/String) on channel 5 with encoding "cdr"
+[INFO] [1796971549.106511718] [foxglove_bridge]: Client ID 1 is advertising "/a200_0305/gui/goal_map" (geometry_msgs/PoseStamped) on channel 6 with encoding "cdr"
+[INFO] [1796971549.112376287] [foxglove_bridge]: Client ID 1 is advertising "/clicked_point" (geometry_msgs/PointStamped) on channel 7 with encoding "cdr"
+[INFO] [1796971549.122635191] [foxglove_bridge]: Client ID 1 is advertising "/initialpose" (geometry_msgs/PoseWithCovarianceStamped) on channel 8 with encoding "cdr"
+[INFO] [1796971549.189024220] [foxglove_bridge]: Client ID 1 is no longer advertising /a200_0305/gui/goal_map (1 subscribers) on channel 6
+[INFO] [1796971549.189170624] [foxglove_bridge]: Client ID 1 is no longer advertising /clicked_point (0 subscribers) on channel 7
+[INFO] [1796971549.189252112] [foxglove_bridge]: Client ID 1 is no longer advertising /initialpose (0 subscribers) on channel 8
+[INFO] [1796971549.286487795] [foxglove_bridge]: received subscribe request for channel 17 from client 1
+[INFO] [1796971549.294102776] [foxglove_bridge]: Created ROS subscription on /a200_0305/global_costmap/costmap (nav_msgs/msg/OccupancyGrid) for channel 17
+[INFO] [1796971549.294263229] [foxglove_bridge]: received subscribe request for channel 10 from client 1
+[INFO] [1796971549.298533036] [foxglove_bridge]: Created ROS subscription on /a200_0305/gui/goal (geometry_msgs/msg/PoseStamped) for channel 10
+[INFO] [1796971549.302179668] [foxglove_bridge]: received subscribe request for channel 8 from client 1
+[INFO] [1796971549.310033017] [foxglove_bridge]: Created ROS subscription on /a200_0305/gui/goal_marker (visualization_msgs/msg/MarkerArray) for channel 8
+[INFO] [1796971549.310227838] [foxglove_bridge]: received subscribe request for channel 16 from client 1
+[INFO] [1796971549.316927576] [foxglove_bridge]: Created ROS subscription on /a200_0305/plan (nav_msgs/msg/Path) for channel 16
+[INFO] [1796971549.317052153] [foxglove_bridge]: received subscribe request for channel 4 from client 1
+[INFO] [1796971549.325606078] [foxglove_bridge]: Created ROS subscription on /a200_0305/sensors/lidar3d_0/scan (sensor_msgs/msg/LaserScan) for channel 4
+[INFO] [1796971549.325776647] [foxglove_bridge]: received subscribe request for channel 3 from client 1
+[WARN] [1796971549.328153801] [foxglove_bridge]: Some, but not all, publishers on topic '/a200_0305/tf' are offering QoSDurabilityPolicy.TRANSIENT_LOCAL. Falling back to QoSDurabilityPolicy.VOLATILE as it will connect to all publishers
+[INFO] [1796971549.338665042] [foxglove_bridge]: Created ROS subscription on /a200_0305/tf (tf2_msgs/msg/TFMessage) for channel 3
+[INFO] [1796971549.340320333] [foxglove_bridge]: received subscribe request for channel 2 from client 1
+[INFO] [1796971549.346053196] [foxglove_bridge]: Created ROS subscription on /a200_0305/tf_static (tf2_msgs/msg/TFMessage) for channel 2
+[INFO] [1796971549.397157972] [foxglove_bridge]: publishing connection graph
+[2026-12-11T06:49:57Z INFO  foxglove::websocket::connected_client::send_lossy] outbox for client 192.168.1.4:48276 full
+[2026-12-11T06:50:27Z INFO  foxglove::websocket::connected_client::send_lossy] outbox for client 192.168.1.4:48276 full
+[2026-12-11T06:54:10Z INFO  foxglove::websocket::connected_client::poller] Connection closed by client 192.168.1.4:48276
+[INFO] [1796972050.853575242] [foxglove_bridge]: received connection graph subscribe request
+[INFO] [1796972050.853669194] [foxglove_bridge]: received unsubscribe request for channel 8 from client 1
+[INFO] [1796972050.853712598] [foxglove_bridge]: Cleaned up ROS subscription for channel 8 (no more subscribers)
+[INFO] [1796972050.853751715] [foxglove_bridge]: received unsubscribe request for channel 9 from client 1
+[INFO] [1796972050.853785199] [foxglove_bridge]: Cleaned up ROS subscription for channel 9 (no more subscribers)
+[INFO] [1796972050.853821797] [foxglove_bridge]: received unsubscribe request for channel 17 from client 1
+[INFO] [1796972050.853855406] [foxglove_bridge]: Cleaned up ROS subscription for channel 17 (no more subscribers)
+[INFO] [1796972050.853915091] [foxglove_bridge]: received unsubscribe request for channel 10 from client 1
+[INFO] [1796972050.853972539] [foxglove_bridge]: Cleaned up ROS subscription for channel 10 (no more subscribers)
+[INFO] [1796972050.854008933] [foxglove_bridge]: received unsubscribe request for channel 4 from client 1
+[INFO] [1796972050.854045375] [foxglove_bridge]: Cleaned up ROS subscription for channel 4 (no more subscribers)
+[INFO] [1796972050.854075032] [foxglove_bridge]: received unsubscribe request for channel 2 from client 1
+[INFO] [1796972050.854102794] [foxglove_bridge]: Cleaned up ROS subscription for channel 2 (no more subscribers)
+[INFO] [1796972050.854136107] [foxglove_bridge]: received unsubscribe request for channel 5 from client 1
+[INFO] [1796972050.854163080] [foxglove_bridge]: Cleaned up ROS subscription for channel 5 (no more subscribers)
+[INFO] [1796972050.854192958] [foxglove_bridge]: received unsubscribe request for channel 7 from client 1
+[INFO] [1796972050.854218871] [foxglove_bridge]: Cleaned up ROS subscription for channel 7 (no more subscribers)
+[INFO] [1796972050.854249990] [foxglove_bridge]: received unsubscribe request for channel 16 from client 1
+[INFO] [1796972050.854282287] [foxglove_bridge]: Cleaned up ROS subscription for channel 16 (no more subscribers)
+[INFO] [1796972050.854324612] [foxglove_bridge]: received unsubscribe request for channel 3 from client 1
+[INFO] [1796972050.854359063] [foxglove_bridge]: Cleaned up ROS subscription for channel 3 (no more subscribers)
+[INFO] [1796972050.854389136] [foxglove_bridge]: Client ID 1 is no longer advertising /a200_0305/gui/cancel (1 subscribers) on channel 5
+[INFO] [1796972050.854453772] [foxglove_bridge]: Client ID 1 is no longer advertising /a200_0305/gui/goal_gps (1 subscribers) on channel 1
+[2026-12-11T06:54:10Z INFO  foxglove::websocket::server] Unregistered client 192.168.1.4:48276
+[INFO] [1796972062.060005643] [foxglove_bridge]: Removing channel 17 for topic "/a200_0305/global_costmap/costmap" (nav_msgs/msg/OccupancyGrid)
+[INFO] [1796972062.573524860] [foxglove_bridge]: Removing channel 16 for topic "/a200_0305/plan" (nav_msgs/msg/Path)
+[INFO] [1796972065.045523199] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796972065.046252254] [foxglove_bridge]: Shutting down foxglove_bridge
+[2026-12-11T06:54:25Z INFO  foxglove::websocket::server] Shutting down
+[2026-12-11T06:54:25Z INFO  foxglove::websocket::server] Shutdown complete
+[INFO] [1796972065.046354076] [foxglove_bridge]: Shutdown complete

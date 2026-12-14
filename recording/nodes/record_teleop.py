@@ -57,8 +57,8 @@ def build_command(args, output, ros2='ros2'):
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--name', help='Run label, e.g. hallway_01 (timestamp is always appended)')
-    p.add_argument('--output-dir', type=Path, default=ROOT / 'bags',
-                   help='Parent directory for recordings (default: bags/ in the recording module; on the laptop use data/bags)')
+    p.add_argument('--output-dir', type=Path, default=ROOT.parent / 'data' / 'bags',
+                   help='Parent directory for recordings (default: data/bags/ in the repo)')
     p.add_argument('--extra-topic', action='append', default=[], help='Additional absolute topic; repeat as needed')
     p.add_argument('--split-size-mb', type=int, default=0,
                    help='Split at approximately this many MiB (default: 0, no splitting)')
