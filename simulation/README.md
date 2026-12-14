@@ -3,13 +3,14 @@
 This folder holds the procedural *Dendrocalamus asper* grove generator. It writes `grove.usd` plus ground-truth sidecar files. The grove is the fixed reference environment for tuning the Husky's navigation in Isaac Sim 6.2.
 
 - Spec: [`docs/culm_generator_brief.md`](docs/culm_generator_brief.md)
-- Design decisions and progress: [`docs/progress_2026-11-18.md`](docs/progress_2026-11-18.md), [`docs/progress_2026-11-23.md`](docs/progress_2026-11-23.md)
+- Design decisions and progress: [`docs/progress_2026-11-18.md`](docs/progress_2026-11-18.md), [`docs/progress_2026-11-23.md`](docs/progress_2026-11-23.md), [`docs/progress_2026-12-13.md`](docs/progress_2026-12-13.md) (field-photo comparison, clump config refit)
 
 ## Layout
 ```
 simulation/
   bamboo_grove/     generator package (culm, clump, layout, grove, USD writer, ground truth, preview/render tools)
-  configs/          grove_default.yaml: every parameter; guesses tagged # ASSUMPTION:
+  terrain/          sandy ground heightfield (USD mesh + PhysX collision + height(x, y) hook); see docs/terrain_progress_2026-12-13.md
+  configs/          grove_default.yaml, terrain_default.yaml: every parameter; guesses tagged # ASSUMPTION:
   tests/unit/       pytest unit tests
   docs/             spec and progress logs
   environment.yml   conda env `bamboo` (Isaac Sim 6.2, aarch64)
@@ -35,6 +36,9 @@ python -m bamboo_grove.generate --config configs/grove_default.yaml --seed 42 --
 # single clump / single culms (dev previews)
 python -m bamboo_grove.preview_clump --config configs/grove_default.yaml --seed 1 --out out/clump.usda
 python -m bamboo_grove.preview_culm  --config configs/grove_default.yaml --seed 1 --count 6 --out out/culms.usda
+
+# ground (separate asset, same frame as the grove; reference both at the origin)
+python -m terrain.generate --config configs/terrain_default.yaml --seed 42 --out out/ground.usd --png out/ground.png
 
 # tests
 python -m pytest tests/unit

@@ -1,0 +1,91 @@
+# Terrain (ground) generator config (v0). Units: meters; angles in degrees.
+# Distribution specs as in grove_default.yaml:
+#   {dist: constant, value} | {dist: uniform, min, max}
+#   {dist: truncnormal, mean, sd, min, max} | {dist: lognormal, mean, sd, min?, max?}
+# Lines tagged ASSUMPTION are placeholders to replace with field data from Frostproof.
+# Frame: the grove frame (Z up, rows along +Y, row r at x = r * between_row_spacing_m), so /Ground and
+# /Grove line up when both are referenced at the scene origin.
+
+schema_version: 1
+
+footprint:
+  # Grove config whose layout section sets the default extent and the aisle positions.
+  # Path is relative to this file. Only layout.grid, layout.jitter, layout.waviness and
+  # clump.footprint_radius_m.max are read. Default extent = every possible clump base
+  # (rows, (cols - 1) x max in-row gap, + jitter + waviness + max clump radius) + margin_m.
+  grove_config: grove_default.yaml
+  # ASSUMPTION: 10 m of headland / outer aisle beyond the outermost possible clump base, room for the
+  # Husky to leave a row, turn and enter the next one, and for the outer aisles. Survey the real headland.
+  margin_m: 10.0
+  # Explicit extent [x_min, x_max, y_min, y_max] (grove frame). null = grove footprint + margin_m.
+  # When set, margin_m is not added. The CLI --extent overrides both.
+  extent_m: null
+
+grid:
+  # Vertex spacing. Decision: 0.2 m resolves the 0.6 m wide ruts (3+ samples) and 1.2 m+ undulation, and
+  # keeps the default ~42 x 99 m extent near 210k triangles (< 10 % of the grove's few-million budget,
+  # cheap for one static CPU PhysX triangle mesh). 0.1 m would be ~840k.
+  # ASSUMPTION: no micro-relief below ~1 m is needed for v0 (sensors see it as noise anyway).
+  resolution_m: 0.2
+  # Hard cap; generation fails above it (guards against a huge extent or a tiny resolution by accident).
+  max_triangles: 400000
+
+# Mean ground level. The grove places clump bases at z = 0 in v0.
+base_height_m: 0.0
+
+# Gentle undulation: per octave, a sum of random plane waves (random direction, phase, and wavelength
+# jittered by +- wavelength_jitter), scaled so the octave's standard deviation is rms_m.
+# Octave wavelengths must stay >= 4 grid cells after jitter (checked).
+# ASSUMPTION: Florida sand farmland is very flat; ~2.7 cm total std (peaks of roughly +-8 cm over the
+# block) is a guess, to be replaced by a GPS/lidar survey of the field.
+undulation:
+  waves_per_octave: 12
+  wavelength_jitter: 0.25
+  octaves:
+    - {wavelength_m: 25.0, rms_m: 0.025}   # ASSUMPTION: broad swells
+    - {wavelength_m: 8.0, rms_m: 0.010}    # ASSUMPTION: mounds
+    - {wavelength_m: 2.5, rms_m: 0.004}    # ASSUMPTION: lumps
+    - {wavelength_m: 1.2, rms_m: 0.002}    # ASSUMPTION: surface roughness at mesh scale (shortest that clears 4 cells)
+
+# Shallow tire ruts: two per aisle (left/right wheel track), running the full y extent.
+# Rut profile: cosine dip of depth(y) over |x - center(y)| < half_width_m; overlapping ruts don't stack.
+#   depth(y)  = depth_m * (1 + depth_variation * sin(2 pi y / depth_variation_wavelength + phase))
+#   center(y) = aisle_x +- track_width_m / 2 + wander_m * sin(2 pi y / wander_wavelength + phase)
+# ASSUMPTION: ruts exist at all (from mower/tractor traffic). None are clearly visible in the field photos;
+# confirm or disable (enabled: false).
+ruts:
+  enabled: true
+  # Aisle centerlines x (m). null = midway between grove rows.
+  aisles_x_m: null
+  # Also put ruts in the aisles outside the first and last row (x = -S/2 and (rows - 0.5) * S).
+  # ASSUMPTION: equipment drives both sides of every row.
+  include_outer_aisles: true
+  # ASSUMPTION: compact tractor / mower wheel track ~1.4 m (center to center).
+  track_width_m: 1.4
+  # ASSUMPTION: loose sand holds only shallow ruts, ~3 cm.
+  depth_m: 0.03
+  # ASSUMPTION: 0.6 m wide rut (tire ~0.35 m plus displaced sand). Must be >= 1.5 grid cells (checked).
+  half_width_m: 0.3
+  # ASSUMPTION: depth varies +-40 % along the rut, on a 6-15 m wavelength drawn per rut.
+  depth_variation: 0.4
+  depth_variation_wavelength_m: {dist: uniform, min: 6.0, max: 15.0}
+  # ASSUMPTION: drivers wander +-15 cm from a straight line, on a 15-40 m wavelength drawn per rut.
+  wander_m: 0.15
+  wander_wavelength_m: {dist: uniform, min: 15.0, max: 40.0}
+
+# Placeholder material (UsdPreviewSurface) + PhysX material on the same prim.
+material:
+  # ASSUMPTION: pale grey/tan dry sand from the field photos, linear RGB picked by eye.
+  diffuse_rgb: [0.62, 0.57, 0.48]
+  # ASSUMPTION: dry sand is fully matte.
+  roughness: 0.95
+  # Texture coordinates st = (x, y) / uv_tile_m, for a tiling sand texture later.
+  uv_tile_m: 1.0
+  # ASSUMPTION: rubber tire on dry loose sand, literature range ~0.4-0.7. PhysX rigid friction cannot
+  # model sinkage or slip; tune against field odometry.
+  static_friction: 0.6
+  dynamic_friction: 0.5
+  restitution: 0.0
+
+# Semantic class for Isaac Sim / Replicator annotators (UsdSemantics.LabelsAPI, instance name "class").
+semantic_class: ground
