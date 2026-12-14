@@ -8,8 +8,10 @@ schema_version: 1
 
 culm:
   # Base (breast-of-ground) outer diameter.
-  # ASSUMPTION: young D. asper, 3-4 in (7.5-10 cm) per brief section 5.
-  base_diameter_m: {dist: truncnormal, mean: 0.088, sd: 0.008, min: 0.075, max: 0.100}
+  # ASSUMPTION: field photos 2026-12-02 (Row 2, Bambusa oldhamii) show ~3-6.5 cm culms; judged by eye
+  # against signs/people, not measured. Mean 6 cm, +-25 % range (user 2026-12-13).
+  # Was truncnormal 0.088 / 0.008 / 0.075-0.100 (young D. asper, 3-4 in, brief section 5).
+  base_diameter_m: {dist: truncnormal, mean: 0.060, sd: 0.007, min: 0.045, max: 0.075}
 
   # Culm length along its axis: length = a + b * base_diameter + N(0, noise_sd), clamped to [min, max].
   # ASSUMPTION: fitted by eye so 7.5 cm -> ~7.6 m and 10 cm -> ~9.0 m (young plants 7.5-9 m per brief).
@@ -17,7 +19,8 @@ culm:
     a: 3.4
     b: 56.0
     noise_sd: 0.35
-    min: 6.5
+    # 2026-12-13: floor lowered from 6.5 so the thinner culms (6 cm mean -> ~6.8 m) don't pile up at it.
+    min: 5.5
     max: 10.0
 
   # Diameter relative to base along normalized length (h/L, d/d_base). Interpolated linearly
@@ -94,11 +97,13 @@ mesh:
 
 clump:
   # Number of culm slots in a clump (culms + stumps). Rounded to an integer.
-  # ASSUMPTION: estimated from a Google Maps photo of a Frostproof clump (~50-80 culms visible).
-  culm_count: {dist: truncnormal, mean: 50, sd: 8, min: 35, max: 70}
+  # ASSUMPTION: field photos 2026-12-02: Row 2 clumps ~8-15 culms, one larger clump ~20-30 (user 2026-12-13).
+  # Was truncnormal 50 / 8 / 35-70 (Google Maps photo).
+  culm_count: {dist: truncnormal, mean: 12, sd: 5, min: 6, max: 30}
 
   # Footprint radius of the clump base: radius = a + b * culm_count + N(0, noise_sd), clamped.
   # ASSUMPTION: tight base seen in the Frostproof photo; fit so 35 culms -> ~0.5 m, 70 culms -> ~0.8 m.
+  # Since 2026-12-13 (6-30 culms) the formula gives 0.25-0.46 m, so the 0.5 m floor applies: bases ~1 m wide.
   footprint_radius_m:
     a: 0.2
     b: 0.008571
@@ -120,8 +125,9 @@ clump:
 
   lean:
     # Lean = culm.lean_deg draw + edge_gain_deg * (r / R), azimuth = outward from center + jitter.
-    # ASSUMPTION: strong vase/fan shape in the Frostproof photo (outer culms ~20-40 deg, center near vertical).
-    edge_gain_deg: 18.0
+    # ASSUMPTION: field photos 2026-12-02 show mostly upright culms (~0-10 deg, edge up to ~15-20).
+    # 10 deg chosen by the user 2026-12-13; was 18 (strong vase shape in the Google Maps photo).
+    edge_gain_deg: 10.0
     azimuth_jitter_deg: {dist: uniform, min: -20.0, max: 20.0}
     max_deg: 35.0
     # When a culm would intersect an already placed one: redraw lean/azimuth up to
@@ -133,8 +139,8 @@ clump:
 
   stumps:
     # Fraction of culm slots that are harvested stumps instead of full culms.
-    # ASSUMPTION: commercial planting with regular harvest.
-    fraction: 0.15
+    # ASSUMPTION: field photos 2026-12-02 show few cut culms (user 2026-12-13). Was 0.15.
+    fraction: 0.05
     # Sampled height; the stump top is placed cut_above_node_m above the highest node below it.
     # ASSUMPTION: no data.
     height_m: {dist: uniform, min: 0.15, max: 0.5}
