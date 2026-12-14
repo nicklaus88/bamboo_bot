@@ -1,9 +1,8 @@
-# Robot / field data (large, kept local)
-bags/
-images/
-test1_*/
-map_tiles/
-replay/*.npz
+# Robot / field data (large, kept local). Replay and field .log files ARE tracked.
+data/bags/
+data/media/
+data/map_tiles/
+data/replay/*.npz
 **/logs/
 
 # Simulation output

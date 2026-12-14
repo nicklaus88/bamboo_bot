@@ -1,0 +1,150 @@
+# Clearpath robot.yaml for Husky A200 a200-0305 (ROS 2 Jazzy)
+# Deploy to /etc/clearpath/robot.yaml on the robot (back up the old one first).
+#
+# Geometry reference (Clearpath A200 description, all in base_link, metres):
+#   base_link        = centre of the chassis bottom plate
+#   top plate        = default A200 plate, top surface at z = 0.2514
+#                      x from -0.2838 (rear edge) to +0.4462 (front edge)
+#                      y from -0.295  (right edge) to +0.295  (left edge)
+#   1 in = 0.0254 m. Sources: platform/docs/husky_info_geometry.txt, platform/docs/IMU_AND_TF_NOTES_2026-11-17.md,
+#   data/media/photos/ (IMU label: X up, Y right, Z forward).
+serial_number: a200-0305
+version: 0
+system:
+  hosts:
+  - hostname: cpr-a200-0305
+    ip: 192.168.131.1
+  ros2:
+    namespace: a200_0305
+    middleware:
+      implementation: rmw_fastrtps_cpp
+      discovery: server
+      servers:
+      - hostname: cpr-a200-0305
+        ip: 192.168.131.1
+        port: 11811
+        server_id: 0
+        enabled: true
+platform:
+  controller: logitech
+  attachments:
+  - name: front_bumper
+    type: a200.bumper
+    parent: front_bumper_mount
+  - name: rear_bumper
+    type: a200.bumper
+    parent: rear_bumper_mount
+  - name: top_plate
+    type: a200.top_plate
+  extras:
+    ros_parameters:
+      # Local EKF (odom -> base_link). Tuned from gps_loop_01 (2026-12-11):
+      # skid-steer wheel yaw over-reported one 360 deg lap by 31 deg, gyro was within 2.5 deg.
+      # So wheels give only forward/sideways speed and the gyro gives yaw rate.
+      # IMU acceleration and orientation are not used: the UM6 attitude is ~11 deg off and its
+      # heading 30-100 deg off (magnetometer distorted).
+      # NOTE: defining ekf_node here disables Clearpath's auto-generated IMU entries,
+      # so imu0 must be listed explicitly.
+      # NOTE: robot_localization applies imu0_config in the IMU's OWN axes, then rotates it.
+      # The UM6 is mounted Y-up, so robot yaw rate = IMU y rate = the "vpitch" slot (index 10).
+      # Enabling the vyaw slot (index 11) selects robot roll rate, which two_d_mode discards
+      # (verified 2026-12-11: index 11 -> filtered yaw rate always 0; index 10 -> matches gyro).
+      ekf_node:
+        odom0: platform/odom
+        odom0_config: [false, false, false,
+                       false, false, false,
+                       true,  true,  false,
+                       false, false, false,
+                       false, false, false]
+        odom0_differential: false
+        odom0_queue_size: 10
+        imu0: sensors/imu_0/data
+        imu0_config: [false, false, false,
+                      false, false, false,
+                      false, false, false,
+                      false, true,  false,
+                      false, false, false]
+        imu0_differential: false
+        imu0_queue_size: 10
+        imu0_remove_gravitational_acceleration: true
+sensors:
+  imu:
+  # CH Robotics CHR-UM6r2 inside the chassis.
+  # Position: Clearpath/husky_description reference IMU location (0.19, 0, 0.149),
+  # not independently measured.
+  # Rotation: driver runs with tf_ned_to_enu=true, so published axes are
+  # +X right, +Y up, +Z backward -> rpy (pi/2, 0, -pi/2) into base_link.
+  # (If tf_ned_to_enu is ever set false, use rpy (0, -pi/2, pi) instead.)
+  - model: chrobotics_um6
+    urdf_enabled: true
+    launch_enabled: true
+    parent: base_link
+    xyz: [0.19, 0.0, 0.149]
+    rpy: [1.5707963, 0.0, -1.5707963]
+    ros_parameters:
+      um6_driver:
+        port: /dev/serial/by-id/usb-FTDI_Clearpath_Robotics__imu_FTH7IB1P-if00-port0
+        tf_ned_to_enu: true
+        update_rate: 20
+  gps:
+  # Puck antenna on a post at the back-right corner of the top plate.
+  # 11 in above the plate, ~1 in diagonally in from the corner (~0.018 m per axis):
+  #   x = -0.2838 + 0.018 = -0.266, y = -0.295 + 0.018 = -0.277, z = 0.2514 + 0.2794 = 0.531
+  # Model garmin_18x (NMEA puck; inferred from photos). Baud 19200 confirmed on the robot
+  # 2026-12-10: valid $GPRMC/$GPGGA sentences at 19200, nothing at 4800/9600/38400/115200.
+  - model: garmin_18x
+    urdf_enabled: true
+    launch_enabled: true
+    parent: base_link
+    xyz: [-0.266, -0.277, 0.531]
+    rpy: [0.0, 0.0, 0.0]
+    ros_parameters:
+      nmea_navsat_driver:
+        port: /dev/serial/by-id/usb-FTDI_Clearpath_Robotics__gps_FTY16U1C-if00-port0
+        baud: 19200
+        # Reported std-dev = HDOP x epe. Driver default for SBAS fixes (quality 2) is 0.1 m,
+        # far too optimistic: 10-min static test wandered ~0.5 m sd, up to 0.9 m.
+        epe_quality2: 1.5
+  lidar3d:
+  # Velodyne Puck LITE (reports as VLP-16) sitting directly on the top plate, near the front.
+  # ROUGH, mount is expected to move. Measured 2026-12-10:
+  #   centred left/right (~11.5 in from each side)  -> y = 0
+  #   leading edge ~0.1 in behind plate front edge  -> x = 0.4462 - 0.0025 - 0.0516 (puck radius) = 0.392
+  #   base on plate surface (frame origin is the puck's base) -> z = 0.2514
+  #   yaw 0: cable connector points to the rear (confirmed); ROS driver +X points away from the cable.
+  #   Refine by extrinsic calibration if precision is needed.
+  # Network: data seen from 192.168.1.201 (factory default) on port 2368 via the Netgear.
+  - model: velodyne_lidar
+    urdf_enabled: true
+    launch_enabled: true
+    parent: base_link
+    xyz: [0.392, 0.0, 0.2514]
+    rpy: [0.0, 0.0, 0.0]
+    ros_parameters:
+      velodyne_driver_node:
+        device_ip: 192.168.1.201
+        port: 2368
+        model: VLP16
+      velodyne_transform_node:
+        model: VLP16
+  camera:
+  # Stereolabs ZED 2i on a pole clamped at the back of the top-plate opening, facing right.
+  #   x: 15.5 in behind the front edge   -> 0.4462 - 0.3937 = 0.053
+  #   y: 7 in in from the right edge     -> -0.295 + 0.1778 = -0.117
+  #   z: 17.3 in above the top plate     -> 0.2514 + 0.4394 = 0.691
+  #   yaw -pi/2: camera +X (optical axis) points along robot -Y (right).
+  #   z is to the camera's bottom (tripod screw) - that is where Clearpath puts camera_0_camera_link.
+  # DISABLED: the robot PC has no NVIDIA GPU, so the ZED SDK / zed_wrapper cannot run on it,
+  # and the URDF for this model needs zed_wrapper installed. Keep both false unless that changes.
+  - model: stereolabs_zed
+    urdf_enabled: false
+    launch_enabled: false
+    parent: base_link
+    xyz: [0.053, -0.117, 0.691]
+    rpy: [0.0, 0.0, -1.5707963]
+    ros_parameters:
+      stereolabs_zed:
+        general:
+          camera_model: zed2i
+          grab_resolution: AUTO
+          grab_frame_rate: 30
